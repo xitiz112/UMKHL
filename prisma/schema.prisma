@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  EDITOR
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+}
+
+enum MilestoneStatus {
+  COMPLETED
+  IN_PROGRESS
+  UPCOMING
+}
+
+enum TeamGroup {
+  BOARD
+  MANAGEMENT
+  TECHNICAL
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(EDITOR)
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  posts        Post[]
+  auditLogs    AuditLog[]
+}
+
+/// Free-form site configuration stored as JSON (contact details, hero copy, socials, SEO defaults).
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+/// Editable content blocks/pages written in Markdown (about, vision, mission, privacy policy, terms).
+model Page {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  title          String
+  content        String   @db.Text
+  seoTitle       String?
+  seoDescription String?
+  updatedAt      DateTime @updatedAt
+}
+
+model Stat {
+  id          String @id @default(cuid())
+  label       String
+  value       String
+  unit        String @default("")
+  description String @default("")
+  icon        String @default("zap")
+  order       Int    @default(0)
+}
+
+/// Feature cards shown in the home page "Our Salient Features" panel.
+model KeyFeature {
+  id          String @id @default(cuid())
+  title       String
+  description String @default("")
+  icon        String @default("zap")
+  order       Int    @default(0)
+}
+
+enum PartnerType {
+  BANK
+  CONTRACTOR
+}
+
+/// Banking and contracting partners shown on the home page.
+model Partner {
+  id          String      @id @default(cuid())
+  name        String
+  type        PartnerType
+  shortName   String      @default("")
+  role        String      @default("")
+  description String      @default("")
+  tag         String      @default("")
+  logoUrl     String?
+  website     String?
+  order       Int         @default(0)
+  active      Boolean     @default(true)
+}
+
+model SalientFeature {
+  id        String  @id @default(cuid())
+  group     String
+  parameter String
+  value     String
+  unit      String  @default("")
+  highlight Boolean @default(false)
+  order     Int     @default(0)
+}
+
+model Milestone {
+  id          String          @id @default(cuid())
+  title       String
+  dateLabel   String          @default("")
+  gate        String          @default("")
+  gateDetail  String          @default("")
+  metric      String          @default("")
+  status      MilestoneStatus @default(UPCOMING)
+  description String?         @db.Text
+  order       Int             @default(0)
+}
+
+model TeamMember {
+  id          String    @id @default(cuid())
+  name        String
+  designation String
+  group       TeamGroup
+  badge       String?
+  photoUrl    String?
+  bio         String?   @db.Text
+  order       Int       @default(0)
+  active      Boolean   @default(true)
+}
+
+model Category {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  posts Post[]
+}
+
+model Post {
+  id             String     @id @default(cuid())
+  title          String
+  slug           String     @unique
+  excerpt        String     @default("")
+  content        String     @db.Text
+  coverUrl       String?
+  status         PostStatus @default(DRAFT)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  categoryId     String?
+  category       Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  authorId       String?
+  author         User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model Album {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String?  @db.Text
+  coverUrl    String?
+  dateLabel   String   @default("")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  media       Media[]
+}
+
+model Media {
+  id      String    @id @default(cuid())
+  albumId String
+  album   Album     @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  type    MediaType @default(IMAGE)
+  url     String
+  caption String?
+  order   Int       @default(0)
+}
+
+model Document {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("General")
+  fileUrl     String
+  fileSize    Int      @default(0)
+  mimeType    String   @default("application/pdf")
+  publishedAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id         String   @id @default(cuid())
+  name       String
+  email      String
+  phone      String?
+  subject    String
+  message    String   @db.Text
+  isRead     Boolean  @default(false)
+  isArchived Boolean  @default(false)
+  ip         String?
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

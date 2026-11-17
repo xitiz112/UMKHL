@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-navy-950: #061433;
+  --color-navy-900: #0b1f4b;
+  --color-navy-800: #13306b;
+  --color-navy-700: #1d3f85;
+  --color-brand: #1e6fd9;
+  --color-brand-600: #185cb6;
+  --color-brand-50: #eaf2fd;
+  --color-energy: #d7263d;
+  --color-surface: #f6f8fb;
+  --color-ink: #1a1f2c;
+  --color-muted: #5b6475;
+  --color-line: #e4e8ef;
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sky: #38bdf8;
+  --color-sky-600: #0ea5e9;
+  --color-panel: #f3f5fc;
+
+  --radius-card: 14px;
+  --shadow-soft: 0 1px 2px rgb(11 31 75 / 0.04), 0 8px 24px -12px rgb(11 31 75 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 31 75 / 0.05), 0 20px 40px -16px rgb(11 31 75 / 0.22);
+  --shadow-card: 0px 8px 24px 0px rgb(0 0 0 / 8%);
+  --shadow-card-hover: 0px 12px 32px 0px rgb(0 0 0 / 12%);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-navy-900);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-brand-50);
+    color: var(--color-navy-900);
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    /* Side space is half of the original layout (1200px column + 24px padding):
+       the outer gap beyond 1200px is halved via 50vw + 600px, and the padding is halved to 12px. */
+    .container-x {
+      max-width: calc(50vw + 600px);
+      padding-inline: 0.75rem;
+    }
+  }
+  .section {
+    padding-block: 4rem;
+  }
+  @media (min-width: 1024px) {
+    .section { padding-block: 6.5rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-brand); color: #fff; }
+  .btn-primary:hover { background: var(--color-brand-600); }
+  .btn-navy { background: var(--color-navy-900); color: #fff; }
+  .btn-navy:hover { background: var(--color-navy-800); }
+  .btn-sky { background: var(--color-sky); color: var(--color-navy-950); }
+  .btn-sky:hover { background: #7dd3fc; }
+  .btn-glass { background: rgb(255 255 255 / 0.08); color: #fff; border: 1px solid rgb(255 255 255 / 0.18); backdrop-filter: blur(8px); }
+  .btn-glass:hover { background: rgb(255 255 255 / 0.16); }
+  .btn-square { border-radius: 6px; }
+  .btn-ghost-light { border: 1px solid rgb(255 255 255 / 0.35); color: #fff; }
+  .btn-ghost-light:hover { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.6); }
+  .btn-outline { border: 1px solid var(--color-line); color: var(--color-navy-900); background: #fff; }
+  .btn-outline:hover { border-color: var(--color-navy-900); }
+  .btn-sm { padding: 0.55rem 1rem; font-size: 0.82rem; }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .link-arrow svg { transition: transform 0.2s; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  /* Elevated card: soft layered shadow that lifts gently on hover.
+     Uses the `translate` property so it doesn't fight the reveal animation's `transform`. */
+  .card-elevated,
+  .js .reveal.card-elevated {
+    box-shadow: var(--shadow-card);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s ease, translate 0.35s ease, border-color 0.35s ease;
+  }
+  .card-elevated:hover {
+    box-shadow: var(--shadow-card-hover);
+    translate: 0 -2px;
+  }
+
+  /* Form controls (public + admin) */
+  .field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-navy-900);
+    margin-bottom: 0.4rem;
+  }
+  .input {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.92rem;
+    color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(30 111 217 / 0.15);
+  }
+  .input::placeholder { color: #9aa3b2; }
+  .contact-input { background-color: var(--color-surface); border-radius: 8px; }
+  .contact-input:focus { background-color: #fff; }
+  textarea.input { min-height: 8rem; resize: vertical; }
+  select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235b6475' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.2rem; }
+
+  /* Reveal-on-scroll */
+  /* Only hide content when JS is running, so it stays visible if scripts fail. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Long-form content */
+  .prose-umkhl {
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .card-elevated:hover { translate: none; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
