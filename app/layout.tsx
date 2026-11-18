@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { getSettings } from "@/lib/settings";
 import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
-const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap", weight: ["400", "500", "600", "700", "800"] });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono", display: "swap", weight: ["400", "500", "600"] });
+// Fonts are self-hosted (variable woff2, latin subset) so builds never depend on reaching Google Fonts.
+const montserrat = localFont({ src: "./fonts/Montserrat-latin.woff2", variable: "--font-montserrat", display: "swap", weight: "400 800" });
+const mono = localFont({ src: "./fonts/JetBrainsMono-latin.woff2", variable: "--font-jbmono", display: "swap", weight: "400 600" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
