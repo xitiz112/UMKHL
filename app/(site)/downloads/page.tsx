@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Download, FileText, FolderOpen } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { getDocuments } from "@/lib/data";
 import { formatBytes, formatDate } from "@/lib/utils";
 import { EmptyState, PageHero } from "@/components/site/primitives";
 
@@ -8,7 +8,7 @@ export const revalidate = 300;
 export const metadata: Metadata = { title: "Downloads", description: "Company profile, reports and notices from UMKHL Pvt. Ltd." };
 
 export default async function DownloadsPage() {
-  const docs = await prisma.document.findMany({ orderBy: { publishedAt: "desc" } });
+  const docs = await getDocuments();
   const groups = docs.reduce<Record<string, typeof docs>>((acc, d) => {
     (acc[d.category] ||= []).push(d);
     return acc;

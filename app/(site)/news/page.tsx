@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Newspaper, Search } from "lucide-react";
-import type { Prisma } from "@prisma/client";
-import { prisma } from "@/lib/prisma";
-import { visiblePostWhere } from "@/lib/content";
+import { getCategories, getPosts } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { EmptyState, PageHero } from "@/components/site/primitives";
 import { NewsCard } from "@/components/site/NewsCard";
@@ -17,16 +15,9 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   const page = Math.max(1, Number(sp.page) || 1);
   const q = (sp.q ?? "").trim().slice(0, 100);
 
-  const where: Prisma.PostWhereInput = {
-    ...visiblePostWhere(),
-    ...(sp.category ? { category: { slug: sp.category } } : {}),
-    ...(q ? { OR: [{ title: { contains: q, mode: "insensitive" } }, { excerpt: { contains: q, mode: "insensitive" } }] } : {}),
-  };
-
-  const [categories, total, posts] = await Promise.all([
-    prisma.category.findMany({ orderBy: { name: "asc" } }),
-    prisma.post.count({ where }),
-    prisma.post.findMany({ where, orderBy: { publishedAt: "desc" }, skip: (page - 1) * PER_PAGE, take: PER_PAGE, include: { category: true } }),
+  const [categories, { total, posts }] = await Promise.all([
+    getCategories(),
+    getPosts({ category: sp.category, q, skip: (page - 1) * PER_PAGE, take: PER_PAGE }),
   ]);
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
 

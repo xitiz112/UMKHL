@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { prisma } from "@/lib/prisma";
+import { getAlbum as getAlbumBySlug } from "@/lib/data";
 import { PageHero } from "@/components/site/primitives";
 import { GalleryGrid } from "@/components/site/GalleryGrid";
 
 export const revalidate = 300;
 
 async function getAlbum(slug: string) {
-  return prisma.album.findFirst({ where: { slug, published: true }, include: { media: { orderBy: { order: "asc" } } } });
+  return getAlbumBySlug(slug);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

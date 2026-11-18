@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar } from "lucide-react";
-import { prisma } from "@/lib/prisma";
-import { visiblePostWhere } from "@/lib/content";
+import { getPost as getPostBySlug, getRelatedPosts } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
 import { formatDate, siteUrl } from "@/lib/utils";
 import { JsonLd, Prose, WaveLines } from "@/components/site/primitives";
@@ -14,7 +13,7 @@ import { ShareButtons } from "@/components/site/ShareButtons";
 export const revalidate = 300;
 
 async function getPost(slug: string) {
-  return prisma.post.findFirst({ where: { slug, ...visiblePostWhere() }, include: { category: true, author: { select: { name: true } } } });
+  return getPostBySlug(slug);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -34,12 +33,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
   const post = await getPost(slug);
   if (!post) notFound();
 
-  const related = await prisma.post.findMany({
-    where: { ...visiblePostWhere(), id: { not: post.id }, ...(post.categoryId ? { categoryId: post.categoryId } : {}) },
-    orderBy: { publishedAt: "desc" },
-    take: 3,
-    include: { category: true },
-  });
+  const related = await getRelatedPosts(post);
   const url = `${siteUrl}/news/${post.slug}`;
 
   return (

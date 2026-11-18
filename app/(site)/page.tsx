@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Headset, Landmark } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { getSettings, parsePairs } from "@/lib/settings";
-import { getPage, visiblePostWhere } from "@/lib/content";
+import { getActivePartners, getKeyFeatures, getMilestones, getPage, getPosts, getStats } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
 import { cn, formatDate, siteUrl } from "@/lib/utils";
 import { CountUp, Reveal } from "@/components/site/Reveal";
@@ -20,12 +19,12 @@ const BOUNDARY_ICONS = ["compass", "mountain", "south", "chart"];
 export default async function HomePage() {
   const [s, stats, features, about, milestones, partners, posts] = await Promise.all([
     getSettings(),
-    prisma.stat.findMany({ orderBy: { order: "asc" }, take: 4 }),
-    prisma.keyFeature.findMany({ orderBy: { order: "asc" }, take: 3 }),
+    getStats(4),
+    getKeyFeatures(3),
     getPage("about"),
-    prisma.milestone.findMany({ orderBy: { order: "asc" } }),
-    prisma.partner.findMany({ where: { active: true }, orderBy: { order: "asc" } }),
-    prisma.post.findMany({ where: visiblePostWhere(), orderBy: { publishedAt: "desc" }, take: 3, include: { category: true } }),
+    getMilestones(),
+    getActivePartners(),
+    getPosts({ take: 3 }).then((r) => r.posts),
   ]);
 
   const heroMeta = parsePairs(s.heroMeta);

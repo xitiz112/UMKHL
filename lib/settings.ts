@@ -99,7 +99,14 @@ export const defaultSettings: SiteSettings = {
   contractingIntro: "Tier-1 EPC and civil engineering specialists executing mountain tunneling, electro-mechanical design, and high-voltage transmission.",
 };
 
-export const getSettings = cache(async (): Promise<SiteSettings> => {
+/**
+ * Settings for the public site. STATIC MODE: returns the built-in defaults above without touching the database.
+ * To read the admin-saved settings again, return `getStoredSettings()` here instead.
+ */
+export const getSettings = cache(async (): Promise<SiteSettings> => defaultSettings);
+
+/** Settings as saved in the database (merged over the defaults). Used by the admin settings screen. */
+export const getStoredSettings = cache(async (): Promise<SiteSettings> => {
   try {
     const row = await prisma.siteSetting.findUnique({ where: { key: "site" } });
     return { ...defaultSettings, ...((row?.value as Partial<SiteSettings> | null) ?? {}) };

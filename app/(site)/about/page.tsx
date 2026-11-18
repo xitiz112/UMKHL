@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Eye, Target } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { getSettings, parseCoreValues, parsePairs } from "@/lib/settings";
-import { getPage } from "@/lib/content";
+import { getMilestones, getPage } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
 import { PageHero, Prose, SectionHeading } from "@/components/site/primitives";
@@ -32,7 +31,7 @@ export default async function AboutPage() {
     getPage("about"),
     getPage("vision"),
     getPage("mission"),
-    prisma.milestone.findMany({ orderBy: { order: "asc" } }),
+    getMilestones(),
   ]);
   const values = parseCoreValues(s.coreValues);
   const facts = parsePairs(s.companyFacts).filter((f) => f.label && f.value);

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, FileText, Images, Newspaper, Search } from "lucide-react";
-import { prisma } from "@/lib/prisma";
-import { visiblePostWhere } from "@/lib/content";
+import { searchContent } from "@/lib/data";
 import { stripMarkdown } from "@/lib/markdown";
 import { formatDate } from "@/lib/utils";
 import { EmptyState, PageHero } from "@/components/site/primitives";
@@ -20,16 +19,7 @@ const PAGE_ROUTES: Record<string, string> = {
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").trim().slice(0, 100);
-  const contains = { contains: q, mode: "insensitive" as const };
-
-  const [posts, pages, docs, albums] = q
-    ? await Promise.all([
-        prisma.post.findMany({ where: { ...visiblePostWhere(), OR: [{ title: contains }, { excerpt: contains }, { content: contains }] }, orderBy: { publishedAt: "desc" }, take: 20 }),
-        prisma.page.findMany({ where: { OR: [{ title: contains }, { content: contains }] }, take: 10 }),
-        prisma.document.findMany({ where: { OR: [{ title: contains }, { category: contains }] }, take: 10 }),
-        prisma.album.findMany({ where: { published: true, OR: [{ title: contains }, { description: contains }] }, take: 10 }),
-      ])
-    : [[], [], [], []];
+  const { posts, pages, docs, albums } = q ? await searchContent(q) : { posts: [], pages: [], docs: [], albums: [] };
 
   const results = [
     ...pages.filter((p) => PAGE_ROUTES[p.slug]).map((p) => ({ key: `p-${p.id}`, href: PAGE_ROUTES[p.slug], title: p.title, text: stripMarkdown(p.content), meta: "Page", Icon: FileText })),

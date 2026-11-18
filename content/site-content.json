@@ -1,0 +1,637 @@
+{
+  "pages": [
+    {
+      "id": "cmwhcvmli0002yaghmckp4i6f",
+      "slug": "vision",
+      "title": "Vision",
+      "content": "To be a trusted developer of clean, renewable hydropower that strengthens Nepal's energy security and benefits local communities.",
+      "seoTitle": null,
+      "seoDescription": null,
+      "updatedAt": "2026-11-15T04:50:00.871Z"
+    },
+    {
+      "id": "cmwhcvmlj0003yaghan8y3p73",
+      "slug": "mission",
+      "title": "Mission",
+      "content": "To build and operate the Mewa Khola Hydroelectric Project safely, responsibly and efficiently, delivering reliable clean energy to the national grid and lasting value to shareholders and the people of Taplejung.",
+      "seoTitle": null,
+      "seoDescription": null,
+      "updatedAt": "2026-11-15T04:50:00.872Z"
+    },
+    {
+      "id": "cmwhcvmlk0004yagh9y57awcp",
+      "slug": "project",
+      "title": "Project Overview",
+      "content": "The Mewa Khola Hydroelectric Project is a **run-of-river** scheme on the Mewa Khola in Taplejung district, eastern Nepal. Water is diverted at the headworks, conveyed through a headrace tunnel and dropped through a gross head of **198.78 m** to the powerhouse, generating up to **50 MW** with a design discharge of **33.0 m³/s**.\n\nPower is evacuated to the national grid through a **132 kV transmission line**.",
+      "seoTitle": null,
+      "seoDescription": null,
+      "updatedAt": "2026-11-15T04:50:00.872Z"
+    },
+    {
+      "id": "cmwhcvmll0005yagh81buw4h8",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "content": "This website is operated by UMKHL Pvt. Ltd.\n\n## Information we collect\nWhen you use our contact form we collect the details you provide (name, email, phone number and message). We use them only to respond to your enquiry.\n\n## Cookies\nThis website uses only cookies that are strictly necessary for it to function.\n\n## Your rights\nYou can ask us to access, correct or delete your personal data by emailing contact@umkhl.com.\n\n_Please review this policy with your legal advisor before publishing._",
+      "seoTitle": null,
+      "seoDescription": null,
+      "updatedAt": "2026-11-15T04:50:00.873Z"
+    },
+    {
+      "id": "cmwhcvmll0006yaghef6u51c1",
+      "slug": "terms",
+      "title": "Terms of Use",
+      "content": "By using this website you agree to these terms.\n\n## Content\nInformation on this website is provided for general information about UMKHL Pvt. Ltd. and the Mewa Khola Hydroelectric Project. While we aim to keep it accurate and up to date, we make no warranties about its completeness or accuracy.\n\n## Intellectual property\nAll content, including text, photographs and logos, is the property of UMKHL Pvt. Ltd. unless stated otherwise.\n\n_Please review these terms with your legal advisor before publishing._",
+      "seoTitle": null,
+      "seoDescription": null,
+      "updatedAt": "2026-11-15T04:50:00.874Z"
+    },
+    {
+      "id": "cmwhcvmle0001yaghqdq4w5wn",
+      "slug": "about",
+      "title": "About Us",
+      "content": "**United Mewa Khola Hydropower Limited (UMKHL)** is developing the **50 MW Mewa Khola Hydroelectric Project (MeKHP)**, a run-of-river scheme engineered using a design discharge of 33.0 m³/sec and gross head of 198.78 m.\n\nThe project is geographically situated in the rugged Taplejung district of Koshi Province (formerly Mechi zone, Eastern Development Region) of Nepal. This strategic mountain district borders the Tibet Autonomous Region of China to the north, India's Sikkim state to the east, Sankhuwasabha in the west, and Panchthar and Tehrathum districts in the south.",
+      "seoTitle": null,
+      "seoDescription": null,
+      "updatedAt": "2026-11-15T08:38:07.247Z"
+    }
+  ],
+  "stats": [
+    {
+      "id": "cmwhl0z2r0000ya5dxcrs81fm",
+      "label": "Annual Energy",
+      "value": "285.4",
+      "unit": "GWh",
+      "description": "Contracted annual generation injected into the Nepal Electricity Authority Integrated Grid.",
+      "icon": "zap",
+      "order": 0
+    },
+    {
+      "id": "cmwhl0z2u0001ya5dvjff47i8",
+      "label": "Headrace Tunnel",
+      "value": "4,820",
+      "unit": "m",
+      "description": "Modified horseshoe low-pressure rock tunnel driven through high-strength gneiss strata.",
+      "icon": "route",
+      "order": 1
+    },
+    {
+      "id": "cmwhl0z2v0002ya5dwf3ox0zc",
+      "label": "Turbine Type",
+      "value": "2 × Pelton",
+      "unit": "",
+      "description": "Vertical axis 6-nozzle high-efficiency impulse runners manufactured to withstand sand abrasion.",
+      "icon": "sliders",
+      "order": 2
+    },
+    {
+      "id": "cmwhl0z2w0003ya5dywe2tker",
+      "label": "Transmission",
+      "value": "18.5",
+      "unit": "km",
+      "description": "Double-circuit 132 kV transmission corridor linking the powerhouse to Dhungesanghu Hub.",
+      "icon": "plug",
+      "order": 3
+    },
+    {
+      "id": "cmwhcvmln0007yagh4dn46qtv",
+      "label": "Installed capacity",
+      "value": "50",
+      "unit": "MW",
+      "description": "",
+      "icon": "zap",
+      "order": 10
+    },
+    {
+      "id": "cmwhcvmln0008yagh3s5dusy0",
+      "label": "Gross head",
+      "value": "198.78",
+      "unit": "m",
+      "description": "",
+      "icon": "mountain",
+      "order": 11
+    },
+    {
+      "id": "cmwhcvmln0009yagh4ws8l4sz",
+      "label": "Design discharge",
+      "value": "33.0",
+      "unit": "m³/s",
+      "description": "",
+      "icon": "droplets",
+      "order": 12
+    },
+    {
+      "id": "cmwhcvmln000ayaghysw0qd4k",
+      "label": "Transmission line",
+      "value": "132",
+      "unit": "kV",
+      "description": "",
+      "icon": "cable",
+      "order": 13
+    }
+  ],
+  "keyFeatures": [
+    {
+      "id": "cmwhl0z2y0004ya5dqcbyyv5y",
+      "title": "50.0 MW Output",
+      "description": "Twin 25 MW vertical Pelton turbines operating under 198.8 m gross head.",
+      "icon": "zap",
+      "order": 0
+    },
+    {
+      "id": "cmwhl0z2y0005ya5dlpmrfo2u",
+      "title": "132 kV Intertie",
+      "description": "18.5 km double-circuit transmission direct to Dhungesanghu Substation.",
+      "icon": "cable",
+      "order": 1
+    },
+    {
+      "id": "cmwhl0z2y0006ya5d53p864br",
+      "title": "Run-of-River (RoR)",
+      "description": "Eco-conscious diversion preserving aquatic lifecycle and riverbed ecology.",
+      "icon": "droplets",
+      "order": 2
+    }
+  ],
+  "partners": [
+    {
+      "id": "cmwhl0z32000dya5dn13l1dum",
+      "name": "Citizens Bank",
+      "type": "BANK",
+      "shortName": "",
+      "role": "Lead Arranger",
+      "description": "",
+      "tag": "",
+      "logoUrl": null,
+      "website": null,
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "cmwhl0z32000eya5dx9q2l1m8",
+      "name": "Nepal SBI Bank",
+      "type": "BANK",
+      "shortName": "",
+      "role": "Consortium Member",
+      "description": "",
+      "tag": "",
+      "logoUrl": null,
+      "website": null,
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "cmwhl0z32000fya5ddnix11qk",
+      "name": "Sanima Bank",
+      "type": "BANK",
+      "shortName": "",
+      "role": "Consortium Member",
+      "description": "",
+      "tag": "",
+      "logoUrl": null,
+      "website": null,
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "cmwhl0z32000gya5dp333zh4n",
+      "name": "Himalayan Bank",
+      "type": "BANK",
+      "shortName": "",
+      "role": "Consortium Member",
+      "description": "",
+      "tag": "",
+      "logoUrl": null,
+      "website": null,
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "cmwhl0z32000hya5djj3gxwp0",
+      "name": "Machhapuchchhre Bank",
+      "type": "BANK",
+      "shortName": "",
+      "role": "Consortium Member",
+      "description": "",
+      "tag": "",
+      "logoUrl": null,
+      "website": null,
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "cmwhl0z32000iya5duwpkvh0t",
+      "name": "Tundi Construction Ltd.",
+      "type": "CONTRACTOR",
+      "shortName": "TRC",
+      "role": "",
+      "description": "Lead Main Civil Works Contractor • Headrace Tunnel & Powerhouse Cavern",
+      "tag": "Civil Contract: Active",
+      "logoUrl": null,
+      "website": null,
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "cmwhl0z32000jya5d8av9xsyu",
+      "name": "South Asian Infrastructure",
+      "type": "CONTRACTOR",
+      "shortName": "SAI",
+      "role": "",
+      "description": "Hydro-Mechanical & Penstock Piping Erection Specialists",
+      "tag": "HM Contract: Active",
+      "logoUrl": null,
+      "website": null,
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "cmwhl0z32000kya5d5q02zmru",
+      "name": "TSC Power Systems",
+      "type": "CONTRACTOR",
+      "shortName": "TSC",
+      "role": "",
+      "description": "Electro-Mechanical Equipment & 132 kV Switchyard Integration",
+      "tag": "EM Contract: Active",
+      "logoUrl": null,
+      "website": null,
+      "order": 7,
+      "active": true
+    }
+  ],
+  "salientFeatures": [
+    {
+      "id": "cmwhcvmlo000byaghmenx2abd",
+      "group": "General",
+      "parameter": "Project name",
+      "value": "Mewa Khola Hydroelectric Project (MeKHP)",
+      "unit": "",
+      "highlight": false,
+      "order": 0
+    },
+    {
+      "id": "cmwhcvmlo000cyaghwot0xmlt",
+      "group": "General",
+      "parameter": "Project type",
+      "value": "Run-of-river (RoR)",
+      "unit": "",
+      "highlight": true,
+      "order": 1
+    },
+    {
+      "id": "cmwhcvmlo000dyagh4upmhruf",
+      "group": "General",
+      "parameter": "River",
+      "value": "Mewa Khola",
+      "unit": "",
+      "highlight": false,
+      "order": 2
+    },
+    {
+      "id": "cmwhcvmlo000eyaghr84fs0q8",
+      "group": "Location",
+      "parameter": "District",
+      "value": "Taplejung",
+      "unit": "",
+      "highlight": true,
+      "order": 3
+    },
+    {
+      "id": "cmwhcvmlo000fyagh0l68ys91",
+      "group": "Location",
+      "parameter": "Province",
+      "value": "Koshi Province (formerly Province 1)",
+      "unit": "",
+      "highlight": false,
+      "order": 4
+    },
+    {
+      "id": "cmwhcvmlo000gyaghc1p5vbn1",
+      "group": "Hydrology",
+      "parameter": "Design discharge",
+      "value": "33.0",
+      "unit": "m³/s",
+      "highlight": false,
+      "order": 5
+    },
+    {
+      "id": "cmwhcvmlo000hyaghj2psu4oz",
+      "group": "Generation",
+      "parameter": "Installed capacity",
+      "value": "50",
+      "unit": "MW",
+      "highlight": true,
+      "order": 6
+    },
+    {
+      "id": "cmwhcvmlo000iyagh4yoni5go",
+      "group": "Generation",
+      "parameter": "Gross head",
+      "value": "198.78",
+      "unit": "m",
+      "highlight": false,
+      "order": 7
+    },
+    {
+      "id": "cmwhcvmlo000jyaghk9b4q2yu",
+      "group": "Transmission",
+      "parameter": "Transmission line voltage",
+      "value": "132",
+      "unit": "kV",
+      "highlight": true,
+      "order": 8
+    }
+  ],
+  "milestones": [
+    {
+      "id": "cmwhl0z300007ya5dyft601ct",
+      "title": "LiDAR & Feasibility",
+      "dateLabel": "Q2 2021",
+      "gate": "Feasibility Gate",
+      "gateDetail": "DPR Clearance",
+      "metric": "100% Valid",
+      "status": "COMPLETED",
+      "description": "Discharge modeling & 3D terrain scan cleared by DoED.",
+      "order": 0
+    },
+    {
+      "id": "cmwhl0z300008ya5dv7j8n5sm",
+      "title": "NEA PPA Execution",
+      "dateLabel": "Q4 2022",
+      "gate": "Statutory PPA",
+      "gateDetail": "30-Year Agreement",
+      "metric": "Take-or-Pay",
+      "status": "COMPLETED",
+      "description": "Power Purchase Agreement signed at posted tariff band.",
+      "order": 1
+    },
+    {
+      "id": "cmwhl0z300009ya5d35ft9grx",
+      "title": "Financial Closure",
+      "dateLabel": "Q1 2023",
+      "gate": "Debt Syndicate",
+      "gateDetail": "Disbursement Active",
+      "metric": "70:30 D/E",
+      "status": "COMPLETED",
+      "description": "Consortium financing lead: Citizens Bank & Nepal SBI.",
+      "order": 2
+    },
+    {
+      "id": "cmwhl0z30000aya5d3bvhbwbo",
+      "title": "River Diversion",
+      "dateLabel": "Q4 2023",
+      "gate": "River Diversion",
+      "gateDetail": "Dry Pit Achieved",
+      "metric": "Bypass Live",
+      "status": "COMPLETED",
+      "description": "Mewa Khola flow channeled via concrete conduit.",
+      "order": 3
+    },
+    {
+      "id": "cmwhl0z30000bya5dpn9xuaxf",
+      "title": "Tunnel Breakthrough",
+      "dateLabel": "Target: Q3 2025",
+      "gate": "Adits 3 & 2 Convergence",
+      "gateDetail": "Dual Shield Rig",
+      "metric": "770 m Left",
+      "status": "IN_PROGRESS",
+      "description": "Final 770 m rock heading daylighting Adit-1 to Adit-2.",
+      "order": 4
+    },
+    {
+      "id": "cmwhl0z30000cya5dcvn886o3",
+      "title": "Synchronized COD",
+      "dateLabel": "Target: Q4 2025",
+      "gate": "Commissioning Gate",
+      "gateDetail": "National Grid Sync",
+      "metric": "Commercial Op",
+      "status": "UPCOMING",
+      "description": "50 MW full wet commissioning onto 132 kV national grid.",
+      "order": 5
+    }
+  ],
+  "teamMembers": [
+    {
+      "id": "cmwhzt5do0000yafefxtdwdse",
+      "name": "Er. Rajeshwar Shrestha",
+      "designation": "Executive Chairman & Principal Hydraulic Architect",
+      "group": "BOARD",
+      "badge": "Chair",
+      "photoUrl": "/images/team/rajeshwar.jpg",
+      "bio": "M.Sc. Hydraulic Structures (IIT Roorkee). Former Chief Engineer at Nepal Electricity Authority with 28+ years steering mega RoR hydro projects across Koshi and Gandaki basins. Leads UMKHL strategic risk management and concession lifecycle.",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "cmwhzt5do0001yafewk9rbfoi",
+      "name": "Dr. Aruna Karki",
+      "designation": "Independent Director & Environmental Governance",
+      "group": "BOARD",
+      "badge": "ESG",
+      "photoUrl": "/images/team/aruna.jpg",
+      "bio": "Ph.D. in Alpine Hydrology & Riparian Ecology. Policy advisor to the Ministry of Forests and Environment. Directs the Environmental Impact Assessment (EIA) compliance, fish-ladder hydraulics, and strict 10% statutory environmental flow protocol.",
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "cmwhzt5do0002yafexok4pspz",
+      "name": "Sunita Baral, CFA",
+      "designation": "Managing Director & Chief Financial Officer",
+      "group": "MANAGEMENT",
+      "badge": "CFO",
+      "photoUrl": "/images/team/sunita.jpg",
+      "bio": "Chartered Financial Analyst and prominent infrastructure debt architect. Formerly Senior Energy Portfolio Director at Nabil Capital. Structured and concluded the NPR 6.75B banking consortium loan facility for the Mewa Khola hydro development.",
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "cmwhzt5do0003yafe90awvstt",
+      "name": "Er. Bikram Thapa",
+      "designation": "Project Director (Civil & Subterranean Works)",
+      "group": "TECHNICAL",
+      "badge": "Resident",
+      "photoUrl": "/images/team/bikram.jpg",
+      "bio": "B.E. Civil (Pulchowk Campus), Fellow in Himalayan Subterranean Tunneling. Oversees 14+ km of active tunnel heading and desander excavation. Stationed full-time at the Taplejung Base Camp commanding civil execution crews.",
+      "order": 3,
+      "active": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cmwhcvmlp000oyaghwn8kdhmd",
+      "name": "News",
+      "slug": "news"
+    },
+    {
+      "id": "cmwhcvmlq000pyaghphvwackv",
+      "name": "Notice",
+      "slug": "notice"
+    },
+    {
+      "id": "cmwhcvmlr000qyagh3rs2sqzs",
+      "name": "Press Release",
+      "slug": "press-release"
+    },
+    {
+      "id": "cmwhcvmlr000ryagh899g5eyl",
+      "name": "CSR",
+      "slug": "csr"
+    },
+    {
+      "id": "cmwhl0z34000lya5du3p9cou6",
+      "name": "Regulatory",
+      "slug": "regulatory"
+    },
+    {
+      "id": "cmwhl0z35000mya5d4svx4fa7",
+      "name": "Governance",
+      "slug": "governance"
+    },
+    {
+      "id": "cmwhl0z37000nya5dpqdv8zc2",
+      "name": "Environment & CSR",
+      "slug": "environment-csr"
+    }
+  ],
+  "posts": [
+    {
+      "id": "cmwhcvmlt000tyagh3afaz4lr",
+      "title": "Welcome to the new UMKHL website",
+      "slug": "welcome-to-the-new-umkhl-website",
+      "excerpt": "Our redesigned website brings together project information, news, notices and documents about the Mewa Khola Hydroelectric Project.",
+      "content": "We're pleased to launch the new UMKHL website.\n\nHere you'll find an overview of the **50 MW Mewa Khola Hydroelectric Project**, its salient features, photos from the project site, and the latest news and notices.\n\nFor enquiries, please use our [contact page](/contact).",
+      "coverUrl": "/images/river.jpg",
+      "status": "PUBLISHED",
+      "publishedAt": "2026-11-15T04:50:00.881Z",
+      "seoTitle": null,
+      "seoDescription": null,
+      "categoryId": "cmwhcvmlp000oyaghwn8kdhmd",
+      "authorId": null,
+      "createdAt": "2026-11-15T04:50:00.882Z",
+      "updatedAt": "2026-11-15T04:50:00.882Z",
+      "author": null
+    },
+    {
+      "id": "cmwhl0z3b000pya5dovl7cn4v",
+      "title": "Headrace Tunnel Excavation Crosses 4.0 km Milestone at Adit-1 Face",
+      "slug": "headrace-tunnel-excavation-crosses-4-km-milestone",
+      "excerpt": "UMKHL engineering team reports breakthrough progress through high-strength metamorphic rock formations with zero reportable safety lost-time incidents.",
+      "content": "UMKHL engineering team reports breakthrough progress through high-strength metamorphic rock formations with zero reportable safety lost-time incidents.",
+      "coverUrl": null,
+      "status": "PUBLISHED",
+      "publishedAt": "2024-08-25T04:15:00.000Z",
+      "seoTitle": null,
+      "seoDescription": null,
+      "categoryId": "cmwhl0z34000lya5du3p9cou6",
+      "authorId": null,
+      "createdAt": "2026-11-15T08:38:07.271Z",
+      "updatedAt": "2026-11-15T08:38:07.271Z",
+      "author": null
+    },
+    {
+      "id": "cmwhl0z3d000rya5dysb2wm63",
+      "title": "Annual General Meeting (AGM) Notice for Shareholders & Institutional Investors",
+      "slug": "annual-general-meeting-notice",
+      "excerpt": "Board of Directors convenes the annual general body meeting to review audited balance sheets, physical progress audits, and capital budget approvals.",
+      "content": "Board of Directors convenes the annual general body meeting to review audited balance sheets, physical progress audits, and capital budget approvals.",
+      "coverUrl": null,
+      "status": "PUBLISHED",
+      "publishedAt": "2024-07-24T04:15:00.000Z",
+      "seoTitle": null,
+      "seoDescription": null,
+      "categoryId": "cmwhl0z35000mya5d4svx4fa7",
+      "authorId": null,
+      "createdAt": "2026-11-15T08:38:07.274Z",
+      "updatedAt": "2026-11-15T08:38:07.274Z",
+      "author": null
+    },
+    {
+      "id": "cmwhl0z3f000tya5dhtfqng30",
+      "title": "Afforestation Campaign in Meringden & Maiwakhola Basin Successfully Planted",
+      "slug": "afforestation-campaign-meringden-maiwakhola",
+      "excerpt": "Over 25,000 native Himalayan saplings planted across riparian buffer corridors in compliance with Nepal Ministry of Forests EIA guidelines.",
+      "content": "Over 25,000 native Himalayan saplings planted across riparian buffer corridors in compliance with Nepal Ministry of Forests EIA guidelines.",
+      "coverUrl": null,
+      "status": "PUBLISHED",
+      "publishedAt": "2024-07-17T04:15:00.000Z",
+      "seoTitle": null,
+      "seoDescription": null,
+      "categoryId": "cmwhl0z37000nya5dpqdv8zc2",
+      "authorId": null,
+      "createdAt": "2026-11-15T08:38:07.275Z",
+      "updatedAt": "2026-11-15T08:38:07.275Z",
+      "author": null
+    }
+  ],
+  "albums": [
+    {
+      "id": "cmwhcvmlv000uyaghnzeikoj7",
+      "title": "Construction site",
+      "slug": "construction-site",
+      "description": "Headworks, tunnel and powerhouse construction on the Mewa Khola.",
+      "coverUrl": "/images/site3.jpg",
+      "dateLabel": "",
+      "order": 0,
+      "published": true,
+      "createdAt": "2026-11-15T04:50:00.883Z",
+      "media": [
+        {
+          "id": "cmwhcvmlv000vyaghebnswra4",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/site3.jpg",
+          "caption": "Desander and headworks beside the Mewa Khola",
+          "order": 0
+        },
+        {
+          "id": "cmwhcvmlv000wyagh8eul6af5",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/tunnel.jpg",
+          "caption": "Inside the headrace tunnel",
+          "order": 1
+        },
+        {
+          "id": "cmwhcvmlv000xyaghfknmu3ni",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/site4.jpg",
+          "caption": "Headworks structure under construction",
+          "order": 2
+        },
+        {
+          "id": "cmwhcvmlv000yyaghsv71bts2",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/river.jpg",
+          "caption": "The Mewa Khola at the headworks",
+          "order": 3
+        },
+        {
+          "id": "cmwhcvmlv000zyagh94fut5fl",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/site1.jpg",
+          "caption": "Powerhouse area works",
+          "order": 4
+        },
+        {
+          "id": "cmwhcvmlv0010yagh6uxzyyna",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/site2.jpg",
+          "caption": "Reinforcement and formwork",
+          "order": 5
+        },
+        {
+          "id": "cmwhcvmlv0011yaghm93djrbx",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/mountains.jpg",
+          "caption": "Forested hills above the project site",
+          "order": 6
+        }
+      ]
+    }
+  ],
+  "documents": []
+}

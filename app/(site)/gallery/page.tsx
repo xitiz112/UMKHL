@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Images } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { getAlbums } from "@/lib/data";
 import { EmptyState, PageHero, WaveLines } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/Reveal";
 
@@ -10,11 +10,7 @@ export const revalidate = 300;
 export const metadata: Metadata = { title: "Gallery", description: "Photos and videos from the Mewa Khola Hydroelectric Project site." };
 
 export default async function GalleryPage() {
-  const albums = await prisma.album.findMany({
-    where: { published: true },
-    orderBy: [{ order: "asc" }, { createdAt: "desc" }],
-    include: { _count: { select: { media: true } }, media: { where: { type: "IMAGE" }, orderBy: { order: "asc" }, take: 1 } },
-  });
+  const albums = await getAlbums();
 
   return (
     <>

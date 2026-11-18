@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPage } from "@/lib/content";
+import { getPage } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
 import { formatDate } from "@/lib/utils";
 import { PageHero, Prose } from "@/components/site/primitives";

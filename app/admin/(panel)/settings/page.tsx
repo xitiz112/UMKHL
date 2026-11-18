@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { audit, requireUser } from "@/lib/auth";
 import { done, fail, str } from "@/lib/admin";
-import { defaultSettings, getSettings, type SiteSettings } from "@/lib/settings";
+import { defaultSettings, getStoredSettings, type SiteSettings } from "@/lib/settings";
 import { AdminPageHeader, Flash, Input, Panel, Textarea } from "@/components/admin/ui";
 import { SubmitButton } from "@/components/admin/client";
 
@@ -27,7 +27,7 @@ async function save(fd: FormData) {
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const s = await getSettings();
+  const s = await getStoredSettings();
   return (
     <>
       <AdminPageHeader title="Site Settings" description="Contact details, hero copy, social links and SEO defaults." />

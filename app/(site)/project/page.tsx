@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { getSettings } from "@/lib/settings";
-import { getPage } from "@/lib/content";
+import { getPage, getSalientFeatures, getStats } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
 import { CountUp, Reveal } from "@/components/site/Reveal";
 import { Eyebrow, PageHero, Prose, SectionHeading } from "@/components/site/primitives";
@@ -21,11 +20,8 @@ export default async function ProjectPage() {
   const [s, page, stats, features] = await Promise.all([
     getSettings(),
     getPage("project"),
-    prisma.stat.findMany({ orderBy: { order: "asc" } }),
-    prisma.salientFeature.findMany({
-      orderBy: { order: "asc" },
-      select: { id: true, group: true, parameter: true, value: true, unit: true, highlight: true },
-    }),
+    getStats(),
+    getSalientFeatures(),
   ]);
 
   return (

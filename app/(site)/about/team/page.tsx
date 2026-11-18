@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { UserRound, Users } from "lucide-react";
 import type { TeamGroup } from "@prisma/client";
-import { prisma } from "@/lib/prisma";
+import { getActiveTeamMembers } from "@/lib/data";
 import { EmptyState, PageHero } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/Reveal";
 import { cn } from "@/lib/utils";
@@ -40,11 +40,7 @@ const GROUPS: { group: TeamGroup; id: string; eyebrow: string; title: string; de
 type Member = { id: string; name: string; designation: string; badge: string | null; photoUrl: string | null; bio: string | null };
 
 export default async function TeamPage() {
-  const members = await prisma.teamMember.findMany({
-    where: { active: true },
-    orderBy: { order: "asc" },
-    select: { id: true, name: true, designation: true, badge: true, photoUrl: true, bio: true, group: true },
-  });
+  const members = await getActiveTeamMembers();
   const sections = GROUPS.map((g) => ({ ...g, members: members.filter((m) => m.group === g.group) })).filter((g) => g.members.length);
 
   return (

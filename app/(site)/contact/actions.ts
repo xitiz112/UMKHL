@@ -47,7 +47,8 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   const { office, ...d } = parsed.data;
   const subject = `${office} inquiry`;
-  await prisma.contactMessage.create({ data: { ...d, subject, phone: d.phone || null, ip } });
+  // Saving to the database is best-effort while the site runs on static content; the email still goes out.
+  await prisma.contactMessage.create({ data: { ...d, subject, phone: d.phone || null, ip } }).catch((e) => console.error("Contact message not saved:", e));
   await sendMail({
     subject: `[Website] ${subject}`,
     replyTo: d.email,
