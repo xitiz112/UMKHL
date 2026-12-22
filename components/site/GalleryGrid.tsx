@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { youtubeId } from "@/lib/utils";
+import css from "./pages.module.css";
 
 type Item = { id: string; type: "IMAGE" | "VIDEO"; url: string; caption: string | null };
 
@@ -36,18 +37,22 @@ export function GalleryGrid({ items }: { items: Item[] }) {
 
   return (
     <>
-      <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+      {/* Even grid: every tile has the same 4:3 frame and the photo is cropped to fill it, so panoramas
+          and portraits line up. The lightbox shows the full, uncropped image. */}
+      <ul className={css.shots}>
         {items.map((it, i) => (
-          <li key={it.id} className="mb-4 break-inside-avoid">
-            <button type="button" onClick={() => setIndex(i)} className="group relative block w-full overflow-hidden rounded-xl bg-surface" aria-label={`Open ${it.type === "VIDEO" ? "video" : "photo"}${it.caption ? `: ${it.caption}` : ""}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={thumb(it)} alt={it.caption ?? ""} loading="lazy" className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-              {it.type === "VIDEO" && (
-                <span className="absolute inset-0 grid place-items-center bg-navy-950/30">
-                  <span className="grid size-14 place-items-center rounded-full bg-white/95 text-navy-900"><Play className="ml-0.5 size-5" fill="currentColor" /></span>
-                </span>
-              )}
-              {it.caption && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 to-transparent p-4 pt-10 text-left text-sm text-white opacity-0 transition-opacity group-hover:opacity-100">{it.caption}</span>}
+          <li key={it.id}>
+            <button type="button" onClick={() => setIndex(i)} className={css.shot} aria-label={`Open ${it.type === "VIDEO" ? "video" : "photo"}${it.caption ? `: ${it.caption}` : ""}`}>
+              <span className={css.shotFrame}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={thumb(it)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                {it.type === "VIDEO" && (
+                  <span className="absolute inset-0 grid place-items-center bg-navy-950/30">
+                    <span className="grid size-14 place-items-center rounded-full bg-white text-navy-900"><Play className="ml-0.5 size-5" fill="currentColor" /></span>
+                  </span>
+                )}
+              </span>
+              {it.caption && <span className={css.shotCaption}>{it.caption}</span>}
             </button>
           </li>
         ))}
@@ -86,7 +91,7 @@ export function GalleryGrid({ items }: { items: Item[] }) {
                 </>
               )}
             </div>
-            <p className="min-h-16 p-4 text-center text-sm text-white/80">{current.caption}</p>
+            <p className="min-h-16 p-4 text-center text-lg text-white">{current.caption}</p>
           </div>
         )}
       </dialog>

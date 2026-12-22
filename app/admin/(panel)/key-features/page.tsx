@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { done, fail, num, str } from "@/lib/admin";
+import { requireUser } from "@/lib/auth";
+import { attempt, done, formInput, str } from "@/lib/admin";
+import { keyFeatures } from "@/lib/services";
 import { AdminPageHeader, EditLink, Flash, Input, Panel, Select, Table, Textarea } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
 import { DynamicIcon, ICON_NAMES } from "@/components/site/icons";
@@ -12,24 +12,22 @@ async function save(fd: FormData) {
   "use server";
   const user = await requireUser();
   const id = str(fd, "id");
-  const data = { title: str(fd, "title"), description: str(fd, "description"), icon: str(fd, "icon") || "zap", order: num(fd, "order") };
-  if (!data.title) fail("/admin/key-features", "Title is required.");
-  const f = id ? await prisma.keyFeature.update({ where: { id }, data }) : await prisma.keyFeature.create({ data });
-  await audit(user.id, id ? "updated" : "created", "KeyFeature", f.id);
+  const back = id ? "/admin/key-features?edit=" + id : "/admin/key-features";
+  const input = formInput(fd);
+  await attempt(back, () => (id ? keyFeatures.update(id, input, user) : keyFeatures.create(input, user)));
   done("/admin/key-features");
 }
 
 async function remove(fd: FormData) {
   "use server";
   const user = await requireUser();
-  await prisma.keyFeature.delete({ where: { id: str(fd, "id") } }).catch(() => null);
-  await audit(user.id, "deleted", "KeyFeature", str(fd, "id"));
+  await attempt("/admin/key-features", () => keyFeatures.remove(str(fd, "id"), user));
   done("/admin/key-features", "Deleted");
 }
 
 export default async function KeyFeatures({ searchParams }: { searchParams: Promise<{ edit?: string; saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const items = await prisma.keyFeature.findMany({ orderBy: { order: "asc" } });
+  const items = await keyFeatures.list();
   const editing = items.find((x) => x.id === sp.edit);
   return (
     <>

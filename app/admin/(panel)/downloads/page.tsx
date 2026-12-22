@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { done, fail, str } from "@/lib/admin";
-import { deleteUpload, fileFrom, saveUpload, UploadError } from "@/lib/storage";
+import { requireUser } from "@/lib/auth";
+import { attempt, done, formInput, str } from "@/lib/admin";
+import { fileFrom } from "@/lib/storage";
+import { documents } from "@/lib/services";
 import { formatBytes, formatDate } from "@/lib/utils";
 import { AdminPageHeader, EditLink, FileInput, Flash, Input, Panel, Table } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
@@ -14,45 +14,22 @@ async function save(fd: FormData) {
   const user = await requireUser();
   const id = str(fd, "id");
   const back = id ? `/admin/downloads?edit=${id}` : "/admin/downloads";
-  const title = str(fd, "title");
-  if (!title) fail(back, "Title is required.");
+  const input = formInput(fd);
   const file = fileFrom(fd, "file");
-  if (!id && !file) fail(back, "Please choose a file to upload.");
-  const dateRaw = str(fd, "publishedAt");
-  const publishedAt = dateRaw ? new Date(dateRaw) : new Date();
-
-  let upload: Awaited<ReturnType<typeof saveUpload>> | null = null;
-  try {
-    if (file) upload = await saveUpload(file, "document");
-  } catch (e) {
-    if (e instanceof UploadError) fail(back, e.message);
-    throw e;
-  }
-
-  const base = { title, category: str(fd, "category") || "General", publishedAt };
-  if (id) {
-    const existing = await prisma.document.findUnique({ where: { id } });
-    if (upload) await deleteUpload(existing?.fileUrl);
-    await prisma.document.update({ where: { id }, data: { ...base, ...(upload ? { fileUrl: upload.url, fileSize: upload.size, mimeType: upload.mimeType } : {}) } });
-  } else if (upload) {
-    await prisma.document.create({ data: { ...base, fileUrl: upload.url, fileSize: upload.size, mimeType: upload.mimeType } });
-  }
-  await audit(user.id, id ? "updated" : "uploaded", "Document", id || undefined);
+  await attempt(back, () => (id ? documents.update(id, input, file, user) : documents.create(input, file, user)));
   done("/admin/downloads");
 }
 
 async function remove(fd: FormData) {
   "use server";
   const user = await requireUser();
-  const doc = await prisma.document.delete({ where: { id: str(fd, "id") } }).catch(() => null);
-  if (doc) await deleteUpload(doc.fileUrl);
-  await audit(user.id, "deleted", "Document", str(fd, "id"));
+  await attempt("/admin/downloads", () => documents.remove(str(fd, "id"), user));
   done("/admin/downloads", "Document deleted");
 }
 
 export default async function Downloads({ searchParams }: { searchParams: Promise<{ edit?: string; saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const items = await prisma.document.findMany({ orderBy: { publishedAt: "desc" } });
+  const items = await documents.list();
   const editing = items.find((x) => x.id === sp.edit);
   const categories = [...new Set(["Company Profile", "Annual Report", "Notice", ...items.map((i) => i.category)])];
   return (

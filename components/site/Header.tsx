@@ -71,8 +71,8 @@ export function Header({ companyProfileUrl }: { companyProfileUrl: string }) {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
   }, [mobileOpen]);
 
-  // The home page hero is an inset card on a white page, so the header is always solid there.
-  const solid = scrolled || mobileOpen || pathname === "/";
+  // Every page opens on a light sky: the header keeps its dark text and gains a background on scroll.
+  const raised = scrolled || mobileOpen;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const profileHref = companyProfileUrl || "/downloads";
 
@@ -84,11 +84,14 @@ export function Header({ companyProfileUrl }: { companyProfileUrl: string }) {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-300",
-          solid ? "bg-white/95 text-navy-900 shadow-[0_1px_0_rgb(11_31_75/0.06),0_8px_24px_-16px_rgb(11_31_75/0.25)] backdrop-blur" : "text-white",
+          "text-navy-900",
+          raised && "shadow-[0_1px_0_rgb(37_41_106/0.08),0_8px_24px_-16px_rgb(37_41_106/0.3)]",
+          // No blur while the menu is open: a backdrop filter would confine the fixed menu panel to the header's height.
+          mobileOpen ? "bg-white" : raised && "bg-white/95 backdrop-blur",
         )}
       >
         <div className="container-x flex h-[72px] items-center justify-between gap-6 md:h-20">
-          <Link href="/" aria-label="UMKHL home" className={cn("rounded-xl px-2 py-1 transition-colors", !solid && "bg-white")}>
+          <Link href="/" aria-label="UMKHL home" className="rounded-xl px-2 py-1">
             <Logo />
           </Link>
 
@@ -102,11 +105,11 @@ export function Header({ companyProfileUrl }: { companyProfileUrl: string }) {
                       aria-expanded={aboutOpen}
                       aria-haspopup="true"
                       onClick={() => setAboutOpen((v) => !v)}
-                      className={cn("relative flex items-center gap-1 px-3 py-2 text-sm font-medium transition-opacity hover:opacity-100", isActive(item.href) ? "opacity-100" : "opacity-80")}
+                      data-active={isActive(item.href)}
+                      className="red-line nav-line flex items-center gap-1 px-3 py-2 text-[0.95rem] font-medium"
                     >
                       {item.label}
                       <ChevronDown className={cn("size-3.5 transition-transform", aboutOpen && "rotate-180")} aria-hidden="true" />
-                      {isActive(item.href) && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded bg-energy" />}
                     </button>
                     <div className={cn("absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3 transition-all", aboutOpen ? "visible opacity-100" : "invisible -translate-y-1 opacity-0")}>
                       <ul className="card overflow-hidden p-2 text-navy-900 shadow-[var(--shadow-lift)]">
@@ -126,10 +129,10 @@ export function Header({ companyProfileUrl }: { companyProfileUrl: string }) {
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className={cn("relative block px-3 py-2 text-sm font-medium transition-opacity hover:opacity-100", isActive(item.href) ? "opacity-100" : "opacity-80")}
+                      data-active={isActive(item.href)}
+                      className="red-line nav-line block px-3 py-2 text-[0.95rem] font-medium"
                     >
                       {item.label}
-                      {isActive(item.href) && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded bg-energy" />}
                     </Link>
                   </li>
                 ),
@@ -141,7 +144,7 @@ export function Header({ companyProfileUrl }: { companyProfileUrl: string }) {
             <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="grid size-10 place-items-center rounded-full transition-colors hover:bg-black/5">
               <Search className="size-[18px]" />
             </button>
-            <a href={profileHref} className={cn("btn btn-sm hidden md:inline-flex", solid ? "btn-navy" : "btn-ghost-light")}>
+            <a href={profileHref} className="btn btn-navy btn-sm hidden md:inline-flex">
               <Download className="size-3.5" aria-hidden="true" /> Company Profile
             </a>
             <button type="button" onClick={() => setMobileOpen((v) => !v)} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} className="grid size-10 place-items-center rounded-full hover:bg-black/5 lg:hidden">
@@ -156,7 +159,7 @@ export function Header({ companyProfileUrl }: { companyProfileUrl: string }) {
             <ul className="divide-y divide-line">
               {NAV.map((item) => (
                 <li key={item.label} className="py-1">
-                  <Link href={item.href} className={cn("flex items-center justify-between py-3 font-display text-xl font-semibold", isActive(item.href) && "text-brand")}>
+                  <Link href={item.href} className={cn("flex items-center justify-between py-3 font-display text-xl font-semibold", isActive(item.href) ? "text-energy" : "text-navy-900")}>
                     {item.label}
                   </Link>
                   {item.children && (

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getAlbum as getAlbumBySlug } from "@/lib/data";
 import { PageHero } from "@/components/site/primitives";
 import { GalleryGrid } from "@/components/site/GalleryGrid";
+import css from "@/components/site/pages.module.css";
 
 export const revalidate = 300;
 
@@ -20,8 +21,8 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
   if (!album) notFound();
   return (
     <>
-      <PageHero eyebrow={album.dateLabel || "Album"} title={album.title} description={album.description ?? undefined} crumbs={[{ label: "Gallery", href: "/gallery" }, { label: album.title }]} image={album.coverUrl || album.media.find((m) => m.type === "IMAGE")?.url} />
-      <section className="section">
+      <PageHero title={album.title} description={[album.description, album.dateLabel].filter(Boolean).join(" ") || undefined} crumbs={[{ label: "Gallery", href: "/gallery" }, { label: album.title }]} scene="plant" />
+      <section className={css.section}>
         <div className="container-x">
           <GalleryGrid items={album.media.map((m) => ({ id: m.id, type: m.type, url: m.url, caption: m.caption }))} />
         </div>

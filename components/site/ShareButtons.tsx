@@ -7,7 +7,7 @@ import { FacebookIcon, LinkedinIcon } from "./icons";
 export function ShareButtons({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
   const enc = encodeURIComponent;
-  const cls = "grid size-10 place-items-center rounded-full border border-line text-navy-900 transition-colors hover:border-navy-900";
+  const cls = "grid size-10 place-items-center rounded-[10px] bg-white ring-2 ring-line text-navy-900 transition-colors hover:bg-navy-900 hover:text-white";
   return (
     <div className="flex gap-2">
       <a className={cls} href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">

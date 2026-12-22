@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { done, fail, str } from "@/lib/admin";
-import { slugify } from "@/lib/utils";
+import { requireUser } from "@/lib/auth";
+import { attempt, done, formInput, str } from "@/lib/admin";
+import { categories } from "@/lib/services";
 import { AdminPageHeader, EditLink, Flash, Input, Panel, Table } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
 
@@ -12,27 +11,22 @@ async function save(fd: FormData) {
   "use server";
   const user = await requireUser();
   const id = str(fd, "id");
-  const name = str(fd, "name");
-  if (name.length < 2) fail("/admin/categories", "Name is required.");
-  const slug = slugify(str(fd, "slug") || name);
-  const clash = await prisma.category.findFirst({ where: { slug, NOT: id ? { id } : undefined } });
-  if (clash) fail("/admin/categories", "A category with this slug already exists.");
-  const c = id ? await prisma.category.update({ where: { id }, data: { name, slug } }) : await prisma.category.create({ data: { name, slug } });
-  await audit(user.id, id ? "updated" : "created", "Category", c.id);
+  const back = id ? "/admin/categories?edit=" + id : "/admin/categories";
+  const input = formInput(fd);
+  await attempt(back, () => (id ? categories.update(id, input, user) : categories.create(input, user)));
   done("/admin/categories");
 }
 
 async function remove(fd: FormData) {
   "use server";
   const user = await requireUser();
-  await prisma.category.delete({ where: { id: str(fd, "id") } }).catch(() => null);
-  await audit(user.id, "deleted", "Category", str(fd, "id"));
+  await attempt("/admin/categories", () => categories.remove(str(fd, "id"), user));
   done("/admin/categories", "Category deleted");
 }
 
 export default async function Categories({ searchParams }: { searchParams: Promise<{ edit?: string; saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const items = await prisma.category.findMany({ orderBy: { name: "asc" }, include: { _count: { select: { posts: true } } } });
+  const items = await categories.listWithCounts();
   const editing = items.find((c) => c.id === sp.edit);
   return (
     <>

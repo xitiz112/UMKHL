@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { MilestoneStatus } from "@prisma/client";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { done, fail, num, str } from "@/lib/admin";
+import { requireUser } from "@/lib/auth";
+import { attempt, done, formInput, str } from "@/lib/admin";
+import { milestones } from "@/lib/services";
 import { AdminPageHeader, Badge, EditLink, Flash, Input, Panel, Select, Table, Textarea } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
 
@@ -13,25 +13,22 @@ async function save(fd: FormData) {
   "use server";
   const user = await requireUser();
   const id = str(fd, "id");
-  const status = (STATUSES.includes(str(fd, "status") as MilestoneStatus) ? str(fd, "status") : "UPCOMING") as MilestoneStatus;
-  const data = { title: str(fd, "title"), dateLabel: str(fd, "dateLabel"), metric: str(fd, "metric"), gate: str(fd, "gate"), gateDetail: str(fd, "gateDetail"), status, description: str(fd, "description") || null, order: num(fd, "order") };
-  if (!data.title) fail("/admin/milestones", "Title is required.");
-  const m = id ? await prisma.milestone.update({ where: { id }, data }) : await prisma.milestone.create({ data });
-  await audit(user.id, id ? "updated" : "created", "Milestone", m.id);
+  const back = id ? "/admin/milestones?edit=" + id : "/admin/milestones";
+  const input = formInput(fd);
+  await attempt(back, () => (id ? milestones.update(id, input, user) : milestones.create(input, user)));
   done("/admin/milestones");
 }
 
 async function remove(fd: FormData) {
   "use server";
   const user = await requireUser();
-  await prisma.milestone.delete({ where: { id: str(fd, "id") } }).catch(() => null);
-  await audit(user.id, "deleted", "Milestone", str(fd, "id"));
+  await attempt("/admin/milestones", () => milestones.remove(str(fd, "id"), user));
   done("/admin/milestones", "Deleted");
 }
 
 export default async function Milestones({ searchParams }: { searchParams: Promise<{ edit?: string; saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const items = await prisma.milestone.findMany({ orderBy: { order: "asc" } });
+  const items = await milestones.list();
   const editing = items.find((x) => x.id === sp.edit);
   const tone = { COMPLETED: "green", IN_PROGRESS: "red", UPCOMING: "neutral" } as const;
   return (

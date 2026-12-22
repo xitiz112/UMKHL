@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { pages as pageService } from "@/lib/services";
 import { formatDate } from "@/lib/utils";
 import { AdminPageHeader, EditLink, Flash, Table } from "@/components/admin/ui";
 
@@ -16,7 +16,7 @@ const WHERE: Record<string, string> = {
 
 export default async function Pages({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const pages = await prisma.page.findMany({ orderBy: { title: "asc" } });
+  const pages = await pageService.list();
   return (
     <>
       <AdminPageHeader title="Pages" description="Editable text blocks used across the website." />

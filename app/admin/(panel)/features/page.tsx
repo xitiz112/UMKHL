@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { bool, done, fail, num, str } from "@/lib/admin";
+import { requireUser } from "@/lib/auth";
+import { attempt, done, formWithChecks, str } from "@/lib/admin";
+import { salientFeatures } from "@/lib/services";
 import { AdminPageHeader, Badge, Checkbox, EditLink, Flash, Input, Panel, Table } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
 
@@ -11,24 +11,22 @@ async function save(fd: FormData) {
   "use server";
   const user = await requireUser();
   const id = str(fd, "id");
-  const data = { group: str(fd, "group"), parameter: str(fd, "parameter"), value: str(fd, "value"), unit: str(fd, "unit"), highlight: bool(fd, "highlight"), order: num(fd, "order") };
-  if (!data.group || !data.parameter || !data.value) fail("/admin/features", "Group, parameter and value are required.");
-  const f = id ? await prisma.salientFeature.update({ where: { id }, data }) : await prisma.salientFeature.create({ data });
-  await audit(user.id, id ? "updated" : "created", "SalientFeature", f.id);
+  const back = id ? "/admin/features?edit=" + id : "/admin/features";
+  const input = formWithChecks(fd, ["highlight"]);
+  await attempt(back, () => (id ? salientFeatures.update(id, input, user) : salientFeatures.create(input, user)));
   done("/admin/features");
 }
 
 async function remove(fd: FormData) {
   "use server";
   const user = await requireUser();
-  await prisma.salientFeature.delete({ where: { id: str(fd, "id") } }).catch(() => null);
-  await audit(user.id, "deleted", "SalientFeature", str(fd, "id"));
+  await attempt("/admin/features", () => salientFeatures.remove(str(fd, "id"), user));
   done("/admin/features", "Deleted");
 }
 
 export default async function Features({ searchParams }: { searchParams: Promise<{ edit?: string; saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const items = await prisma.salientFeature.findMany({ orderBy: { order: "asc" } });
+  const items = await salientFeatures.list();
   const editing = items.find((x) => x.id === sp.edit);
   const groups = [...new Set(items.map((i) => i.group))];
   return (

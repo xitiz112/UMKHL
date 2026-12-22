@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { anek } from "./fonts";
+import { PageHero } from "@/components/site/primitives";
+import home from "@/components/site/home/home.module.css";
 
 export default function RootNotFound() {
   return (
-    <main className="grid min-h-dvh place-items-center bg-navy-950 p-6 text-center text-white">
-      <div>
-        <p className="font-display text-8xl font-extrabold text-brand">404</p>
-        <h1 className="mt-4 text-3xl font-bold text-white">Page not found</h1>
-        <Link href="/" className="btn btn-primary mt-8">Back to home</Link>
-      </div>
-    </main>
+    <div className={`site ${anek.variable}`}>
+      <main>
+        <PageHero title="This page has run dry" description="The page you are looking for doesn’t exist or has been moved." />
+        <div className="container-x py-16">
+          <Link href="/" className={home.button}>Go to the home page</Link>
+        </div>
+      </main>
+    </div>
   );
 }

@@ -68,7 +68,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <Input label="Site office phone" name="siteOfficePhone" defaultValue={s.siteOfficePhone} hint="Optional. Falls back to the main phone." />
             <Input label="Site office email" name="siteOfficeEmail" type="email" defaultValue={s.siteOfficeEmail} hint="Optional. Falls back to the main email." />
             <Input label="Site office map embed URL" name="siteMapEmbedUrl" defaultValue={s.siteMapEmbedUrl} className="md:col-span-2" hint="Google Maps embed src for the Taplejung site." />
-            <Input label="Company profile URL" name="companyProfileUrl" defaultValue={s.companyProfileUrl} className="md:col-span-2" hint="Link for the header 'Company Profile' button, e.g. a document from Downloads (/uploads/…). Defaults to the Downloads page." />
+            <Input label="Company profile URL" name="companyProfileUrl" defaultValue={s.companyProfileUrl} className="md:col-span-2" hint="Link for the header 'Company Profile' button, e.g. the link of a document from Downloads. Defaults to the Downloads page." />
             <Textarea label="Footer blurb" name="footerBlurb" defaultValue={s.footerBlurb} rows={2} className="md:col-span-2 [&_textarea]:min-h-0" />
           </div>
         </Panel>

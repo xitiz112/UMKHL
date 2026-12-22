@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { posts as postService } from "@/lib/services";
 import { formatDate } from "@/lib/utils";
 import { AdminPageHeader, Badge, EditLink, Flash, Table } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton } from "@/components/admin/client";
@@ -10,7 +10,7 @@ export const metadata = { title: "News & Notices" };
 
 export default async function AdminNews({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const posts = await prisma.post.findMany({ orderBy: [{ updatedAt: "desc" }], include: { category: true } });
+  const posts = await postService.list();
   const now = new Date();
   return (
     <>

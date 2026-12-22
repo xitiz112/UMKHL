@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { PartnerType } from "@prisma/client";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { bool, done, fail, num, str } from "@/lib/admin";
-import { deleteUpload, fileFrom, saveUpload, UploadError } from "@/lib/storage";
+import { requireUser } from "@/lib/auth";
+import { attempt, bool, done, formWithChecks, str } from "@/lib/admin";
+import { fileFrom } from "@/lib/storage";
+import { partners } from "@/lib/services";
 import { AdminPageHeader, Badge, Checkbox, EditLink, FileInput, Flash, Input, Panel, Select, Table, Textarea } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
 
@@ -14,56 +14,22 @@ async function save(fd: FormData) {
   const user = await requireUser();
   const id = str(fd, "id");
   const back = id ? `/admin/partners?edit=${id}` : "/admin/partners";
-  const name = str(fd, "name");
-  if (!name) fail(back, "Name is required.");
-  const website = str(fd, "website");
-  if (website && !/^https?:\/\//.test(website)) fail(back, "Website must start with http:// or https://");
-
-  const existing = id ? await prisma.partner.findUnique({ where: { id } }) : null;
-  let logoUrl = existing?.logoUrl ?? null;
-  const file = fileFrom(fd, "logo");
-  try {
-    if (file) {
-      await deleteUpload(logoUrl);
-      logoUrl = (await saveUpload(file, "image")).url;
-    } else if (bool(fd, "removeLogo")) {
-      await deleteUpload(logoUrl);
-      logoUrl = null;
-    }
-  } catch (e) {
-    if (e instanceof UploadError) fail(back, e.message);
-    throw e;
-  }
-
-  const data = {
-    name,
-    type: (str(fd, "type") === "CONTRACTOR" ? "CONTRACTOR" : "BANK") as PartnerType,
-    shortName: str(fd, "shortName"),
-    role: str(fd, "role"),
-    description: str(fd, "description"),
-    tag: str(fd, "tag"),
-    website: website || null,
-    logoUrl,
-    order: num(fd, "order"),
-    active: bool(fd, "active"),
-  };
-  const p = id ? await prisma.partner.update({ where: { id }, data }) : await prisma.partner.create({ data });
-  await audit(user.id, id ? "updated" : "created", "Partner", p.id);
+  const input = formWithChecks(fd, ["active"]);
+  const logo = { file: fileFrom(fd, "logo"), remove: bool(fd, "removeLogo") };
+  await attempt(back, () => (id ? partners.update(id, input, user, logo) : partners.create(input, user, logo)));
   done("/admin/partners");
 }
 
 async function remove(fd: FormData) {
   "use server";
   const user = await requireUser();
-  const p = await prisma.partner.delete({ where: { id: str(fd, "id") } }).catch(() => null);
-  if (p) await deleteUpload(p.logoUrl);
-  await audit(user.id, "deleted", "Partner", str(fd, "id"));
+  await attempt("/admin/partners", () => partners.remove(str(fd, "id"), user));
   done("/admin/partners", "Partner removed");
 }
 
 export default async function Partners({ searchParams }: { searchParams: Promise<{ edit?: string; saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const items = await prisma.partner.findMany({ orderBy: [{ type: "asc" }, { order: "asc" }] });
+  const items = await partners.list();
   const editing = items.find((x) => x.id === sp.edit);
   return (
     <>

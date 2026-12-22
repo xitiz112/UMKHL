@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar } from "lucide-react";
 import { getPost as getPostBySlug, getRelatedPosts } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
 import { formatDate, siteUrl } from "@/lib/utils";
-import { JsonLd, Prose, WaveLines } from "@/components/site/primitives";
-import { NewsCard } from "@/components/site/NewsCard";
+import { JsonLd, PageHero, Prose } from "@/components/site/primitives";
+import { NewsRow } from "@/components/site/NewsRow";
 import { ShareButtons } from "@/components/site/ShareButtons";
+import home from "@/components/site/home/home.module.css";
+import css from "@/components/site/pages.module.css";
 
 export const revalidate = 300;
 
@@ -52,51 +52,44 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
         }}
       />
       <article>
-        <header className="relative isolate overflow-hidden bg-navy-950 pb-16 pt-36 text-white md:pt-44">
-          <WaveLines className="absolute -bottom-10 left-0 -z-10 h-64 w-full text-brand/30" />
-          <div className="container-x max-w-3xl">
-            <Link href="/news" className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white">
-              <ArrowLeft className="size-4" aria-hidden="true" /> All news
-            </Link>
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-white/60">
-              {post.category && (
-                <Link href={`/news?category=${post.category.slug}`} className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white/20">
-                  {post.category.name}
-                </Link>
-              )}
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="size-4" aria-hidden="true" />
-                <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
-              </span>
-            </div>
-            <h1 className="mt-5 text-3xl font-bold text-white md:text-5xl">{post.title}</h1>
-            {post.excerpt && <p className="mt-5 text-lg text-white/70">{post.excerpt}</p>}
-          </div>
-        </header>
+        <PageHero
+          long
+          title={post.title}
+          description={post.excerpt}
+          crumbs={[
+            { label: "News", href: "/news" },
+            ...(post.category && post.category.slug !== "news" ? [{ label: post.category.name, href: `/news?category=${post.category.slug}` }] : []),
+          ]}
+        />
 
-        <div className="container-x max-w-3xl py-12 md:py-16">
-          {post.coverUrl && (
-            <div className="relative -mt-24 mb-12 aspect-[16/9] overflow-hidden rounded-2xl shadow-[var(--shadow-lift)] md:-mt-28">
-              <Image src={post.coverUrl} alt="" fill priority sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+        <div className={css.section}>
+          <div className="container-x">
+            <div className={css.narrow}>
+              {post.coverUrl && (
+                <div className={css.articleCover}>
+                  <Image src={post.coverUrl} alt="" fill priority sizes="(min-width: 768px) 1600px, 300vw" className="object-cover" />
+                </div>
+              )}
+              <p className="mb-6 font-semibold">
+                Published <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
+              </p>
+              <Prose html={renderMarkdown(post.content)} className="prose-lg" />
+              <div className={css.share}>
+                <p>Share this article</p>
+                <ShareButtons url={url} title={post.title} />
+              </div>
             </div>
-          )}
-          <Prose html={renderMarkdown(post.content)} className="prose-lg" />
-          <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted">Share this article</p>
-            <ShareButtons url={url} title={post.title} />
           </div>
         </div>
       </article>
 
       {related.length > 0 && (
-        <section className="section bg-surface">
+        <section className={`${css.section} ${css.mist}`} aria-labelledby="related-heading">
           <div className="container-x">
-            <h2 className="mb-8 text-2xl font-bold">Related news</h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {related.map((p) => (
-                <NewsCard key={p.id} post={p} />
-              ))}
-            </div>
+            <h2 id="related-heading" className={`${home.h2} mb-8`}>Related news</h2>
+            {related.map((p) => (
+              <NewsRow key={p.id} post={p} as="h3" />
+            ))}
           </div>
         </section>
       )}

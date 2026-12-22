@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Play, Star } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { albums as albumService } from "@/lib/services";
 import { youtubeId } from "@/lib/utils";
 import { AdminPageHeader, Checkbox, Flash, Input, Panel, Textarea } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
@@ -11,7 +11,7 @@ export const metadata = { title: "Edit album" };
 
 export default async function AlbumAdmin({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const album = await prisma.album.findUnique({ where: { id }, include: { media: { orderBy: { order: "asc" } } } });
+  const album = await albumService.get(id);
   if (!album) notFound();
 
   return (

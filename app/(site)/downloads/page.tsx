@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Download, FileText, FolderOpen } from "lucide-react";
+import Link from "next/link";
 import { getDocuments } from "@/lib/data";
 import { formatBytes, formatDate } from "@/lib/utils";
 import { EmptyState, PageHero } from "@/components/site/primitives";
+import home from "@/components/site/home/home.module.css";
+import css from "@/components/site/pages.module.css";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "Downloads", description: "Company profile, reports and notices from UMKHL Pvt. Ltd." };
@@ -16,30 +18,25 @@ export default async function DownloadsPage() {
 
   return (
     <>
-      <PageHero eyebrow="Resources" title="Downloads" description="Company profile, annual reports, notices and other public documents." crumbs={[{ label: "Downloads" }]} />
-      <section className="section">
-        <div className="container-x max-w-4xl space-y-12">
-          {docs.length === 0 && <EmptyState icon={<FolderOpen className="size-5" />} title="No documents yet" description="Reports, notices and the company profile will be available here soon." />}
+      <PageHero title="Downloads" description="Company profile, annual reports, notices and other public documents." crumbs={[{ label: "Downloads" }]} />
+      <section className={css.section}>
+        <div className="container-x space-y-16">
+          {docs.length === 0 && (
+            <EmptyState title="No documents yet" description="Reports, notices and the company profile will be available here soon. If you need a document now, ask our Kathmandu office.">
+              <Link href="/contact" className={home.textLink}>Contact us</Link>
+            </EmptyState>
+          )}
           {Object.entries(groups).map(([category, items]) => (
             <div key={category}>
-              <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">{category}</h2>
-              <ul className="card divide-y divide-line">
+              <h2 className={home.h2}>{category}</h2>
+              <ul className="mt-6">
                 {items.map((d) => (
-                  <li key={d.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-start gap-4">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand">
-                        <FileText className="size-5" strokeWidth={1.75} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="font-semibold text-navy-900">{d.title}</p>
-                        <p className="mt-0.5 text-xs text-muted">
-                          {formatDate(d.publishedAt)} · {d.fileUrl.split(".").pop()?.toUpperCase()} · {formatBytes(d.fileSize)}
-                        </p>
-                      </div>
+                  <li key={d.id} className={css.story}>
+                    <time className={css.meta} dateTime={d.publishedAt.toISOString()}>{formatDate(d.publishedAt)}</time>
+                    <div>
+                      <h3><a href={d.fileUrl} download>{d.title}</a></h3>
+                      <p>Download {d.fileUrl.split(".").pop()?.toUpperCase()}, {formatBytes(d.fileSize)}</p>
                     </div>
-                    <a href={d.fileUrl} download className="btn btn-outline btn-sm self-start sm:self-auto">
-                      <Download className="size-4" aria-hidden="true" /> Download
-                    </a>
                   </li>
                 ))}
               </ul>

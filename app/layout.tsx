@@ -5,8 +5,9 @@ import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
 // Fonts are self-hosted (variable woff2, latin subset) so builds never depend on reaching Google Fonts.
-const montserrat = localFont({ src: "./fonts/Montserrat-latin.woff2", variable: "--font-montserrat", display: "swap", weight: "400 800" });
-const mono = localFont({ src: "./fonts/JetBrainsMono-latin.woff2", variable: "--font-jbmono", display: "swap", weight: "400 600" });
+// These two serve the admin panel; the public site uses Anek (see app/fonts.ts).
+const montserrat = localFont({ src: "./fonts/Montserrat-latin.woff2", variable: "--font-montserrat", display: "swap", preload: false, weight: "400 800" });
+const mono = localFont({ src: "./fonts/JetBrainsMono-latin.woff2", variable: "--font-jbmono", display: "swap", preload: false, weight: "400 600" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();

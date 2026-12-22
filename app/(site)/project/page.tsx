@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { getPage, getSalientFeatures, getStats } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
-import { CountUp, Reveal } from "@/components/site/Reveal";
-import { Eyebrow, PageHero, Prose, SectionHeading } from "@/components/site/primitives";
-import { DynamicIcon } from "@/components/site/icons";
+import { cn } from "@/lib/utils";
+import { PageHero, Prose, SectionHeading } from "@/components/site/primitives";
 import { SalientFeaturesTable } from "@/components/site/SalientFeaturesTable";
+import home from "@/components/site/home/home.module.css";
+import css from "@/components/site/pages.module.css";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -24,76 +24,85 @@ export default async function ProjectPage() {
     getSalientFeatures(),
   ]);
 
+  // Water and height make the power, so those three figures lead; the rest follow as a list.
+  const stat = (label: string) => stats.find((x) => x.label.toLowerCase() === label);
+  const [flow, head, power] = [stat("design discharge"), stat("gross head"), stat("installed capacity")];
+  const equation = flow && head && power ? [
+    { st: flow, label: "This much water" },
+    { st: head, label: "falling this far" },
+    { st: power, label: "makes this much power" },
+  ] : [];
+  const others = stats.filter((x) => !equation.some((e) => e.st.id === x.id));
+
   return (
     <>
       <PageHero
-        eyebrow="The project"
         title="Mewa Khola Hydroelectric Project"
         description="A 50 MW run-of-river project harnessing the Mewa Khola in Taplejung district, Koshi Province, Nepal."
         crumbs={[{ label: "Project" }]}
+        scene="plant"
       />
 
-      <section className="section">
-        <div className="container-x grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
-          <Reveal>
-            <Eyebrow>Overview</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold md:text-[2.5rem]">Clean power from the rivers of eastern Nepal</h2>
-            <Prose html={renderMarkdown(page?.content ?? "")} className="mt-6" />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={s.companyProfileUrl || "/downloads"} className="btn btn-navy">
-                <Download className="size-4" aria-hidden="true" /> Project brochure
-              </a>
-              <Link href="/gallery" className="btn btn-outline">
-                View site photos <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+      <section className={css.section} aria-labelledby="overview-heading">
+        <div className={cn("container-x", css.split)}>
+          <div>
+            <h2 id="overview-heading" className={home.h2}>Clean power from the rivers of eastern Nepal</h2>
+            <Prose html={renderMarkdown(page?.content ?? "")} className={home.aboutText} />
+            <div className={css.actions}>
+              <a href={s.companyProfileUrl || "/downloads"} className={home.button}>Get the project brochure</a>
+              <Link href="/gallery" className={home.textLink}>See site photos</Link>
             </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="overflow-hidden rounded-2xl ring-1 ring-line">
-              <iframe
-                title="Map of Taplejung district, Nepal"
-                src="https://www.google.com/maps?q=Taplejung,+Nepal&z=9&output=embed"
-                className="aspect-[4/3] w-full grayscale-[40%]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <p className="mt-3 text-xs text-muted">Project location: Taplejung district, Koshi Province (formerly Province 1), eastern Nepal.</p>
-          </Reveal>
+          </div>
+          <div>
+            <iframe
+              title="Map of Taplejung district, Nepal"
+              src="https://www.google.com/maps?q=Taplejung,+Nepal&z=9&output=embed"
+              className={cn(css.map, "aspect-[4/3]")}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <p className="mt-3">Taplejung district, Koshi Province (formerly Province 1), eastern Nepal.</p>
+          </div>
         </div>
       </section>
 
       {stats.length > 0 && (
-        <section aria-label="Key figures" className="bg-navy-950 py-14 text-white md:py-16">
-          <dl className="container-x grid grid-cols-2 gap-y-10 lg:grid-cols-4">
-            {stats.map((st) => (
-              <div key={st.id} className="flex flex-col items-center border-white/10 px-2 text-center lg:border-l lg:px-8 lg:[&:nth-child(4n+1)]:border-l-0">
-                <dt className="order-last mt-1 text-sm text-white/60">{st.label}</dt>
-                <dd className="flex items-center gap-3 font-display text-3xl font-extrabold md:text-4xl">
-                  <DynamicIcon name={st.icon} className="size-6 text-brand" />
-                  <span>
-                    <CountUp value={st.value} />
-                    <span className="ml-1 text-lg font-semibold text-white/60">{st.unit}</span>
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <section className={cn(css.section, css.deep)} aria-labelledby="figures-heading">
+          <div className="container-x">
+            <h2 id="figures-heading" className={home.h2}>The project in numbers</h2>
+            {equation.length > 0 && (
+              <dl className={css.equation}>
+                {equation.map(({ st, label }) => (
+                  <div key={st.id} className={cn(st === power && css.result)}>
+                    <dt>{label}</dt>
+                    <dd>{st.value}<small>{st.unit}</small></dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <dl className={css.figures}>
+              {others.map((st) => (
+                <div key={st.id}>
+                  <dt>{st.label}</dt>
+                  <dd>{st.value} {st.unit}</dd>
+                  {st.description && <dd className="!text-base !font-normal !leading-normal !tracking-normal ![font-stretch:100%]"><p>{st.description}</p></dd>}
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
       )}
 
-      <section id="salient-features" className="section scroll-mt-20">
+      <section id="salient-features" className={css.section} aria-labelledby="features-heading">
         <div className="container-x">
-          <SectionHeading eyebrow="Technical data" title="Salient features" description="Key technical parameters of the Mewa Khola Hydroelectric Project." />
-          <Reveal>
-            <SalientFeaturesTable rows={features} />
-          </Reveal>
+          <SectionHeading id="features-heading" title="Salient features" description="Key technical parameters of the Mewa Khola Hydroelectric Project." />
+          <SalientFeaturesTable rows={features} />
         </div>
       </section>
 
-      <section aria-label="Project site" className="relative h-[220px] overflow-hidden md:h-[320px]">
-        <Image src="/images/mountains.jpg" alt="Forested hills above the Mewa Khola headworks" fill sizes="100vw" className="object-cover" />
-      </section>
+      <div className={css.panorama}>
+        <Image src="/images/river.jpg" alt="The Mewa Khola at the headworks" fill sizes="100vw" className="object-cover" />
+      </div>
     </>
   );
 }

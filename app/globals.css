@@ -63,6 +63,48 @@
   }
 }
 
+/* Public site theme: indigo and river blue from the logo, rhododendron red, tunnel-lamp amber.
+   `.site` wraps every public page (see app/(site)/layout.tsx). The admin panel keeps the @theme values above. */
+@layer base {
+  .site {
+    display: contents;
+
+    --rock: #25296a;
+    --river: #1596bb;
+    --river-deep: #0d6c8a;
+    --melt: #5bd6e6;
+    --lamp: #ffb52e;
+    --gurans: #cf2547;
+    --gurans-deep: #a91a38;
+    --mist: #e6eff4;
+    --mist-deep: #d3e0e8;
+
+    --color-navy-950: #1b1e52;
+    --color-navy-900: var(--rock);
+    --color-navy-800: #343988;
+    --color-navy-700: #454ba3;
+    --color-brand: var(--river-deep); /* text and fills on light backgrounds */
+    --color-brand-600: #095369;
+    --color-brand-50: var(--mist);
+    --color-sky: var(--melt); /* accents on dark backgrounds */
+    --color-energy: var(--gurans);
+    --color-surface: #eff5f8;
+    --color-panel: var(--mist);
+    --color-line: var(--mist-deep);
+    --color-ink: var(--rock);
+    --color-muted: #565a80;
+
+    --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    --font-mono: var(--font-sans);
+
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  .site h1 { font-stretch: 122%; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+  .site h2 { font-stretch: 114%; letter-spacing: -0.028em; line-height: 1.08; }
+}
+
 @layer components {
   .container-x {
     width: 100%;
@@ -101,6 +143,8 @@
   .btn:active { transform: translateY(1px); }
   .btn-primary { background: var(--color-brand); color: #fff; }
   .btn-primary:hover { background: var(--color-brand-600); }
+  .site .btn-primary { background: var(--gurans); }
+  .site .btn-primary:hover { background: var(--gurans-deep); }
   .btn-navy { background: var(--color-navy-900); color: #fff; }
   .btn-navy:hover { background: var(--color-navy-800); }
   .btn-sky { background: var(--color-sky); color: var(--color-navy-950); }
@@ -113,6 +157,23 @@
   .btn-outline { border: 1px solid var(--color-line); color: var(--color-navy-900); background: #fff; }
   .btn-outline:hover { border-color: var(--color-navy-900); }
   .btn-sm { padding: 0.55rem 1rem; font-size: 0.82rem; }
+
+  /* Menu links: a red line draws in from the left on hover and keyboard focus, and stays under the current page. */
+  .red-line { position: relative; display: inline-block; }
+  .red-line::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -3px;
+    height: 2px;
+    border-radius: 2px;
+    background: #ef4361; /* a lighter red, to show on the dark footer */
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.25s ease-out;
+  }
+  .red-line:is(:hover, :focus-visible, [aria-expanded="true"], [data-active="true"])::after { scale: 1 1; }
+  .nav-line { display: flex; }
+  .nav-line::after { inset: auto 0.75rem -2px; background: var(--color-energy); }
 
   .link-arrow {
     display: inline-flex;
@@ -163,7 +224,7 @@
   .input:focus {
     outline: none;
     border-color: var(--color-brand);
-    box-shadow: 0 0 0 3px rgb(30 111 217 / 0.15);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 18%, transparent);
   }
   .input::placeholder { color: #9aa3b2; }
   .contact-input { background-color: var(--color-surface); border-radius: 8px; }

@@ -30,9 +30,9 @@ export function ContactForm() {
         </label>
       </div>
 
-      <Field key={rk("name")} label="Full Name" name="name" error={err("name")} defaultValue={val("name")} required autoComplete="name" placeholder="Er. Rajesh Adhikari" />
-      <Field key={rk("email")} label="Email Address" name="email" type="email" error={err("email")} defaultValue={val("email")} required autoComplete="email" placeholder="name@company.com" />
-      <Field key={rk("phone")} label="Phone Number" name="phone" type="tel" error={err("phone")} defaultValue={val("phone")} autoComplete="tel" placeholder="+977 98XXXXXXXX" />
+      <Field key={rk("name")} label="Full name" name="name" error={err("name")} defaultValue={val("name")} required autoComplete="name" placeholder="Er. Rajesh Adhikari" />
+      <Field key={rk("email")} label="Email address" name="email" type="email" error={err("email")} defaultValue={val("email")} required autoComplete="email" placeholder="name@company.com" />
+      <Field key={rk("phone")} label="Phone number" name="phone" type="tel" error={err("phone")} defaultValue={val("phone")} autoComplete="tel" placeholder="+977 98XXXXXXXX" />
 
       <div>
         <Label htmlFor="office" required>Which office are you contacting?</Label>
@@ -44,7 +44,7 @@ export function ContactForm() {
           defaultValue={val("office") ?? ""}
           aria-invalid={!!err("office")}
           aria-describedby={describe("office")}
-          className={cn("input contact-input", err("office") && "border-energy")}
+          className={cn("input contact-input !text-base", err("office") && "border-energy")}
         >
           <option value="" disabled>Select an office</option>
           {OFFICES.map((o) => (
@@ -65,7 +65,7 @@ export function ContactForm() {
           required
           aria-invalid={!!err("message")}
           aria-describedby={describe("message")}
-          className={cn("input contact-input", err("message") && "border-energy")}
+          className={cn("input contact-input !text-base", err("message") && "border-energy")}
           placeholder="How can we help you? Write your message here..."
         />
         <FieldError name="message" error={err("message")} />
@@ -73,7 +73,7 @@ export function ContactForm() {
 
       <div className="flex flex-col-reverse gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="flex items-center gap-1.5 text-xs text-muted">
+          <p className="flex items-center gap-1.5 text-sm text-muted">
             <Lock className="size-3.5 text-emerald-600" aria-hidden="true" />
             Your information is kept secure and confidential.
           </p>
@@ -82,8 +82,8 @@ export function ContactForm() {
             {state?.message}
           </p>
         </div>
-        <button type="submit" disabled={pending} className="btn btn-navy btn-square shrink-0 px-8 py-3.5 disabled:opacity-60">
-          {pending ? "Sending…" : "Send Message"}
+        <button type="submit" disabled={pending} className="btn btn-primary shrink-0 !rounded-[10px] !px-8 !py-4 !text-base disabled:opacity-60">
+          {pending ? "Sending…" : "Send message"}
           {pending ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <SendHorizontal className="size-4" aria-hidden="true" />}
         </button>
       </div>
@@ -93,23 +93,23 @@ export function ContactForm() {
 
 function Label({ htmlFor, required, optional, children }: { htmlFor: string; required?: boolean; optional?: boolean; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 block text-[0.8rem] font-medium text-navy-900">
+    <label htmlFor={htmlFor} className="mb-2 block text-base font-semibold text-navy-900">
       {children}
       {required && <span className="ml-0.5 text-energy" aria-hidden="true">*</span>}
-      {optional && <span className="ml-1 font-normal text-muted/70">(optional)</span>}
+      {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
     </label>
   );
 }
 
 function FieldError({ name, error }: { name: string; error?: string }) {
-  return error ? <p id={`${name}-error`} className="mt-1.5 text-xs text-energy">{error}</p> : null;
+  return error ? <p id={`${name}-error`} className="mt-1.5 text-sm text-energy">{error}</p> : null;
 }
 
 function Field({ label, name, error, type = "text", required, autoComplete, defaultValue, placeholder }: { label: string; name: string; error?: string; type?: string; required?: boolean; autoComplete?: string; defaultValue?: string; placeholder?: string }) {
   return (
     <div>
       <Label htmlFor={name} required={required} optional={!required}>{label}</Label>
-      <input id={name} name={name} type={type} required={required} autoComplete={autoComplete} defaultValue={defaultValue} placeholder={placeholder} aria-invalid={!!error} aria-describedby={error ? `${name}-error` : undefined} className={cn("input contact-input", error && "border-energy")} />
+      <input id={name} name={name} type={type} required={required} autoComplete={autoComplete} defaultValue={defaultValue} placeholder={placeholder} aria-invalid={!!error} aria-describedby={error ? `${name}-error` : undefined} className={cn("input contact-input !text-base", error && "border-energy")} />
       <FieldError name={name} error={error} />
     </div>
   );

@@ -1,0 +1,244 @@
+/* Home page. Palette and typeface come from the `.site` block in app/globals.css. */
+
+.h2 { font-size: clamp(2.1rem, 4.6vw, 3.9rem); font-weight: 700; font-stretch: 118%; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.lead { margin-top: 1.1rem; max-width: 56ch; font-size: 1.125rem; line-height: 1.55; }
+.textLink { display: inline-block; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; text-decoration-color: var(--gurans); transition: text-underline-offset 0.2s; }
+.textLink:hover { text-underline-offset: 0.45em; }
+.button { display: inline-block; border-radius: 10px; background: var(--gurans); color: #fff; padding: 0.95rem 1.5rem 0.85rem; font-weight: 600; line-height: 1.1; transition: background-color 0.2s; }
+.button:hover { background: var(--gurans-deep); }
+
+/* ── Hero ── */
+.hero { position: relative; overflow: hidden; background: var(--mist); padding-top: 104px; }
+.heroTop { position: relative; z-index: 1; display: grid; gap: 2rem; }
+.title { max-width: 13ch; font-size: clamp(2.7rem, 6.3vw, 6rem); font-weight: 800; font-stretch: 125%; line-height: 0.94; letter-spacing: -0.045em; }
+.heroText { margin-top: 1.4rem; max-width: 54ch; font-size: 1.0625rem; line-height: 1.5; }
+.heroActions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+
+.control { align-self: start; border-radius: 18px; background: #fff; padding: 1.4rem 1.5rem 1.2rem; }
+.output { font-size: 1.5rem; font-weight: 600; line-height: 1; }
+.outputNumber { display: inline-block; min-width: 2.15em; font-size: 4.25rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.04em; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.outputNote { margin-top: 0.4rem; font-variant-numeric: tabular-nums; }
+.gateLabel { display: block; margin-top: 1.1rem; font-weight: 600; }
+.range { --thumb: 34px; appearance: none; display: block; width: 100%; height: 44px; background: transparent; cursor: grab; }
+.range:active { cursor: grabbing; }
+.range::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--river) var(--fill), var(--mist-deep) var(--fill)); }
+.range::-moz-range-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--river) var(--fill), var(--mist-deep) var(--fill)); }
+.range::-webkit-slider-thumb { appearance: none; width: 22px; height: var(--thumb); margin-top: -10px; border-radius: 6px; background: var(--gurans); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--gurans); }
+.range::-moz-range-thumb { box-sizing: border-box; width: 22px; height: var(--thumb); border-radius: 6px; background: var(--gurans); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--gurans); }
+.rangeEnds { display: flex; justify-content: space-between; font-size: 0.9rem; }
+
+.drawing { width: 100%; height: auto; overflow: visible; margin-bottom: -1px; }
+.onlyWide { display: none; }
+.onlyNarrow { display: block; margin-top: 2.5rem; }
+.ridgeFar { fill: #d3e1ea; }
+.ridgeNear { fill: #b9cfde; }
+.ground { fill: var(--rock); }
+.strata { fill: none; stroke: #fff; stroke-opacity: 0.09; stroke-width: 1.5; }
+.water { fill: var(--river); }
+.bore { fill: none; stroke: #14163f; stroke-width: 20; stroke-linecap: round; }
+.boreWater { fill: none; stroke: var(--melt); stroke-linecap: butt; stroke-dasharray: 1; animation: fill 1.8s cubic-bezier(0.4, 0, 0.5, 1) both; }
+.boreStreaks { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 22 46; animation: appear 0.5s 1.6s backwards; }
+.pylon { fill: none; stroke: var(--rock); stroke-width: 2; }
+.wire { fill: none; stroke: var(--rock); stroke-width: 1.5; }
+.current { fill: none; stroke: var(--lamp); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 10 70; animation: appear 0.5s 2s backwards; }
+.house { fill: #fff; }
+.window { fill: #9aa7bd; transition: fill 0.25s; }
+.windowLit { fill: var(--lamp); animation: light 0.4s 1.8s backwards; }
+.gateFrame { fill: #14163f; }
+.gate { fill: var(--gurans); }
+.dimension { fill: none; stroke: #fff; stroke-opacity: 0.6; stroke-width: 1.5; stroke-dasharray: 4 5; }
+.labels text { fill: #fff; font-size: 17px; font-weight: 500; }
+.labels .nepali { fill: var(--rock); font-family: var(--font-nepali), sans-serif; font-size: 28px; font-weight: 600; }
+.labels .nepaliSmall { font-size: 14.5px; }
+@keyframes fill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes light { from { fill: #9aa7bd; } }
+
+/* ── Follow the water ── */
+.under { background: var(--rock); color: #fff; padding-block: 3.5rem 5rem; }
+.under h2, .under h3 { color: #fff; }
+.stations { margin-top: 2.5rem; display: grid; gap: 0.75rem; }
+.station { position: relative; overflow: hidden; border-radius: 14px; background: #343988; }
+.stationHead button { width: 100%; padding: 1.15rem 1.25rem 1rem; text-align: left; font-size: 1.3rem; font-weight: 600; line-height: 1.1; cursor: pointer; }
+.stationPhoto { position: relative; height: 0; transition: height 0.45s cubic-bezier(0.3, 0, 0.1, 1); }
+.stationOpen .stationPhoto { height: 230px; }
+.stationBody { display: none; padding: 1.25rem; font-size: 1.0625rem; line-height: 1.5; }
+.stationOpen .stationBody { display: block; }
+.stationFigure { margin-bottom: 0.7rem; font-size: 2.6rem; font-weight: 800; font-stretch: 112%; letter-spacing: -0.035em; line-height: 1; color: var(--melt); }
+.features { margin-top: 3.5rem; display: grid; gap: 1.75rem 3rem; }
+.features h3 { font-size: 1.35rem; font-weight: 600; }
+.features p { margin-top: 0.4rem; max-width: 40ch; color: #d5d8f2; }
+
+/* ── About / compass ── */
+.about { background: var(--mist); padding-block: 5.5rem; }
+.aboutGrid { display: grid; gap: 3rem; }
+.aboutText { margin-top: 1.5rem; max-width: 62ch; font-size: 1.0625rem; }
+.compass { display: grid; grid-template-columns: 1fr 1.25fr 1fr; grid-template-rows: auto auto auto; align-items: center; gap: 1rem; text-align: center; }
+.compass > div { font-weight: 600; line-height: 1.2; }
+.compass small { display: block; font-size: 0.9rem; font-weight: 400; }
+.north { grid-area: 1 / 1 / 2 / 4; }
+.west { grid-area: 2 / 1; text-align: right; }
+.east { grid-area: 2 / 3; text-align: left; }
+.south { grid-area: 3 / 1 / 4 / 4; }
+.centre { grid-area: 2 / 2; display: grid; place-content: center; aspect-ratio: 1; border-radius: 50%; background: var(--river-deep); color: #fff; padding: 1rem; }
+.centre strong { font-size: clamp(1.35rem, 2.3vw, 2rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; }
+.centre small { margin-top: 0.5rem; }
+
+/* ── Tunnel roadmap ── */
+.tunnel { background: var(--lamp); padding-block: 5.5rem 5rem; }
+.rock { position: relative; margin-top: 3rem; height: 168px; background: var(--rock) repeating-linear-gradient(168deg, transparent 0 26px, rgb(255 255 255 / 0.08) 26px 27.5px); }
+.excavated { position: absolute; left: 0; top: 24px; bottom: 24px; border-radius: 0 60px 60px 0; background: #fff3d6; }
+.tabs { position: relative; display: grid; height: 100%; }
+.tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 0 0.5rem; color: var(--rock); cursor: pointer; }
+.tabAhead { color: #fff; }
+.lamp { width: 20px; height: 20px; border-radius: 50%; border: 3px solid currentColor; transition: transform 0.25s, background-color 0.25s; }
+.tab:hover .lamp { transform: scale(1.2); }
+.tab[aria-selected="true"] .lamp { background: var(--gurans); transform: scale(1.5); }
+.tab:focus-visible { outline-offset: -8px; }
+.tabName { display: none; font-weight: 600; line-height: 1.15; text-align: center; }
+.milestone { margin-top: 2.25rem; display: grid; gap: 1.5rem; align-items: start; }
+.milestoneBody { display: grid; gap: 1.25rem 3rem; }
+.milestoneMeta { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+.status { border-radius: 6px; padding: 0.3rem 0.6rem 0.2rem; background: var(--rock); color: #fff; line-height: 1.2; }
+.status[data-status="IN_PROGRESS"] { background: var(--gurans); }
+.status[data-status="UPCOMING"] { background: #fff; color: var(--rock); }
+.milestoneTitle { margin-top: 0.8rem; font-size: clamp(1.8rem, 3.2vw, 2.75rem); font-weight: 700; font-stretch: 112%; line-height: 1; }
+.milestoneText { max-width: 50ch; font-size: 1.1875rem; line-height: 1.45; }
+.facts { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.facts dd { font-size: 1.25rem; font-weight: 600; }
+.steps { display: flex; gap: 0.5rem; }
+.steps button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: var(--rock); color: #fff; cursor: pointer; }
+.steps button:disabled { opacity: 0.3; cursor: default; }
+
+/* ── Partners ── */
+.partners { background: #fff; padding-block: 5.5rem; }
+.partnerGrid { display: grid; gap: 4rem; }
+.builders { margin-top: 2rem; }
+.builders li { padding-block: 1.4rem; border-top: 2px solid var(--mist-deep); }
+.builders h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 700; font-stretch: 112%; line-height: 1.05; }
+.builders p { margin-top: 0.45rem; max-width: 52ch; }
+.banks { margin-top: 2rem; border-radius: 18px; background: var(--mist); padding: 0.5rem 1.5rem; }
+.banks li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; font-size: 1.125rem; font-weight: 600; }
+.banks li + li { border-top: 1px solid #c9d7e0; }
+.banks span { font-size: 1rem; font-weight: 400; text-align: right; }
+
+/* ── News ── */
+.news { background: var(--mist); padding-block: 5.5rem; }
+.newsHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.newsGrid { margin-top: 2.5rem; display: grid; gap: 2rem 3rem; }
+.story { position: relative; }
+.story a::after { content: ""; position: absolute; inset: 0; }
+.story h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.2; text-wrap: pretty; }
+.story:hover h3 { text-decoration: underline; text-decoration-color: var(--gurans); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.story time { font-size: 0.95rem; }
+.story p { margin-top: 0.5rem; max-width: 60ch; }
+.leadStory h3 { margin-top: 0.3rem; font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-weight: 700; font-stretch: 110%; line-height: 1.05; }
+.leadPhoto { position: relative; margin-bottom: 1.25rem; height: 280px; overflow: hidden; border-radius: 18px; }
+.rest { display: grid; align-content: start; }
+.rest .story { padding-block: 1.5rem; border-top: 2px solid #c3d3dd; }
+
+@media (min-width: 768px) {
+  .onlyWide { display: block; margin-top: -1.5rem; }
+  .onlyNarrow { display: none; }
+  .heroTop { grid-template-columns: minmax(0, 1fr) 330px; gap: 3rem; }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  .tabName { display: block; }
+  .milestone { grid-template-columns: 1fr auto; }
+  .milestoneBody { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1024px) {
+  .hero { padding-top: 128px; }
+  .aboutGrid { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; }
+  .partnerGrid { grid-template-columns: 1.25fr 1fr; gap: 6rem; }
+  .newsGrid { grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+
+  .stations { display: flex; height: 440px; }
+  .station { flex: 1 1 0; min-width: 0; transition: flex-grow 0.55s cubic-bezier(0.3, 0, 0.1, 1); }
+  .stationOpen { flex-grow: 5.2; }
+  .stationPhoto, .stationOpen .stationPhoto { position: absolute; inset: 0; height: auto; transition: right 0.55s cubic-bezier(0.3, 0, 0.1, 1); }
+  .stationOpen .stationPhoto { right: 320px; }
+  .stationPhoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(24 26 74 / 0.92)); }
+  .stationOpen .stationPhoto::after { opacity: 0; }
+  .stationHead { position: absolute; inset: 0; z-index: 1; }
+  .stationHead button { height: 100%; display: flex; align-items: flex-end; font-size: 1.25rem; }
+  .stationOpen .stationHead { left: auto; bottom: auto; width: 320px; }
+  .stationOpen .stationHead button { height: auto; padding: 1.75rem 1.75rem 0; font-size: 1.75rem; font-weight: 700; cursor: default; }
+  .stationBody { position: absolute; right: 0; bottom: 0; width: 320px; padding: 1.75rem; }
+  .stationOpen .stationBody { animation: appear 0.35s 0.3s backwards; }
+}
+
+/* Some site photos have white corners baked in; a slight zoom crops them out. */
+.stationPhoto { overflow: hidden; }
+.stationPhoto img { scale: 1.06; }
+
+/* ── Hover and scroll interaction ── */
+
+/* Hero: ridges drift with scroll and pointer (variables set in RiverSection) */
+.ridgeFar { transform: translate(calc(var(--lean, 0) * -44px), calc(var(--scrolled, 0) * 0.28px)) scaleX(1.06); transform-origin: 50% 100%; }
+.ridgeNear { transform: translate(calc(var(--lean, 0) * -20px), calc(var(--scrolled, 0) * 0.14px)) scaleX(1.03); transform-origin: 50% 100%; }
+
+/* Hero: hover a part of the scheme */
+.scene { position: relative; }
+.scene .drawing { display: block; }
+.hit { fill: transparent; cursor: pointer; }
+.bore, .house, .pylon, .wire, .gateFrame { transition: stroke 0.2s, fill 0.2s; }
+.drawing[data-hot="0"] .gateFrame { fill: var(--lamp); }
+.drawing[data-hot="2"] .bore { stroke: var(--lamp); }
+.drawing[data-hot="3"] .house { stroke: var(--lamp); stroke-width: 5; }
+.drawing[data-hot="4"] :is(.pylon, .wire) { stroke: var(--gurans); }
+.note { position: absolute; z-index: 2; width: 290px; translate: -50% 0; border-radius: 14px; background: #fff; padding: 1rem 1.15rem 0.85rem; line-height: 1.4; pointer-events: none; box-shadow: 0 14px 34px -14px rgb(20 22 63 / 0.55); animation: rise 0.22s ease-out; }
+.note[data-align="start"] { translate: -35% 0; }
+.note[data-align="end"] { translate: -72% 0; }
+.note strong { font-size: 1.2rem; font-weight: 700; }
+.note p { margin-top: 0.2rem; }
+.note .noteHint { margin-top: 0.5rem; font-weight: 600; color: var(--river-deep); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* Follow the water: scroll carries the water from station to station */
+.pipe { display: none; }
+@media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .track { height: 330vh; margin-top: -3.5rem; }
+  .stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 72px; }
+  .stations { margin-top: 2rem; height: min(440px, 100vh - 290px); }
+  .pipe { display: block; margin-top: 1.5rem; height: 16px; border-radius: 8px; background: #14163f; overflow: hidden; }
+  .pipe span { display: block; height: 100%; border-radius: 8px; background: var(--melt); transform: translateX(calc((var(--travel, 0) - 1) * 100%)); }
+  .features { margin-top: 1rem; }
+}
+.stationPhoto img { transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (min-width: 1024px) and (hover: hover) {
+  .station:not(.stationOpen):hover { flex-grow: 1.7; }
+  .station:hover .stationPhoto img { scale: 1.14; }
+}
+
+/* Compass: the needle turns to the neighbour under the pointer */
+.centre { position: relative; }
+.needle { position: absolute; inset: -14px; transition: rotate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); pointer-events: none; }
+.needle::before { content: ""; position: absolute; left: 50%; top: 0; translate: -50% 0; border: 13px solid transparent; border-top: 0; border-bottom: 20px solid var(--gurans); }
+.compass:has(.east:hover) .needle { rotate: 90deg; }
+.compass:has(.south:hover) .needle { rotate: 180deg; }
+.compass:has(.west:hover) .needle { rotate: -90deg; }
+.compass { gap: 1.5rem; }
+.compass > div:not(.centre) { transition: color 0.2s; }
+.compass > div:not(.centre):hover { color: var(--gurans); }
+.north, .south { justify-self: center; padding-inline: 1.5rem; }
+
+/* Partners: a line of water runs along the row */
+.builders li { border-image: linear-gradient(90deg, var(--river) var(--run), var(--mist-deep) var(--run)) 1; transition: --run 0.5s ease-out; }
+.builders li:hover { --run: 100%; }
+@property --run { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.banks li { transition: padding-left 0.25s; }
+.banks li:hover { padding-left: 0.6rem; }
+
+/* News */
+.leadPhoto img { transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.leadStory:hover .leadPhoto img { scale: 1.05; }
+.rest .story { transition: padding-left 0.25s; }
+.rest .story:hover { padding-left: 0.9rem; }
+/* The river photo is a panorama: scrolling pans along it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .leadPhoto img { animation: pan linear both; animation-timeline: view(); }
+  }
+}
+@keyframes pan { from { object-position: 15% 50%; } to { object-position: 85% 50%; } }

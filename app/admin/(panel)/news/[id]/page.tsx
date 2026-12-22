@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { categories as categoryService, posts as postService } from "@/lib/services";
 import { AdminPageHeader, Flash } from "@/components/admin/ui";
 import { PostForm } from "../PostForm";
 
@@ -9,7 +9,7 @@ export const metadata = { title: "Edit post" };
 
 export default async function EditPost({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const [post, categories] = await Promise.all([prisma.post.findUnique({ where: { id } }), prisma.category.findMany({ orderBy: { name: "asc" } })]);
+  const [post, categories] = await Promise.all([postService.get(id), categoryService.list()]);
   if (!post) notFound();
   return (
     <>

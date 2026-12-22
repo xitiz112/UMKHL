@@ -27,14 +27,14 @@ export function Footer({ s }: { s: SiteSettings }) {
   ].filter((x) => x.href);
 
   return (
-    <footer className="relative isolate overflow-hidden bg-navy-950 text-white/70">
-      <WaveLines className="absolute -top-24 left-0 -z-10 h-72 w-full text-brand/20" />
+    <footer className="relative isolate overflow-hidden bg-navy-950 text-white/80">
+      <WaveLines className="absolute -top-24 left-0 -z-10 h-72 w-full text-sky/20" />
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-20">
         <div>
           <Link href="/" aria-label="UMKHL home" className="inline-block rounded-xl bg-white px-2.5 py-1.5">
             <Image src="/logo.png" alt="UMKHL" width={262} height={86} className="h-9 w-auto" />
           </Link>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed">{s.footerBlurb}</p>
+          <p className="mt-5 max-w-xs text-base leading-relaxed">{s.footerBlurb}</p>
           {socials.length > 0 && (
             <ul className="mt-6 flex gap-2">
               {socials.map(({ href, label, Icon }) => (
@@ -48,33 +48,33 @@ export function Footer({ s }: { s: SiteSettings }) {
           )}
         </div>
 
-        <FooterCol title="Quick Links" links={QUICK} />
+        <FooterCol title="Quick links" links={QUICK} />
         <FooterCol title="Project" links={PROJECT} />
 
         <div>
-          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-white">Contact Us</h2>
-          <ul className="mt-5 space-y-4 text-sm">
+          <h2 className="font-display text-lg font-semibold text-white">Contact us</h2>
+          <ul className="mt-5 space-y-4 text-base">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-sky" aria-hidden="true" />
               <span>{s.address}</span>
             </li>
             <li className="flex gap-3">
-              <Phone className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-              <a href={`tel:${s.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white">{s.phone}</a>
+              <Phone className="mt-0.5 size-4 shrink-0 text-sky" aria-hidden="true" />
+              <a href={`tel:${s.phone.replace(/[^+\d]/g, "")}`} className="red-line hover:text-white">{s.phone}</a>
             </li>
             <li className="flex gap-3">
-              <Mail className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-              <a href={`mailto:${s.email}`} className="hover:text-white">{s.email}</a>
+              <Mail className="mt-0.5 size-4 shrink-0 text-sky" aria-hidden="true" />
+              <a href={`mailto:${s.email}`} className="red-line hover:text-white">{s.email}</a>
             </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-3 py-6 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {s.siteName} All rights reserved.</p>
           <ul className="flex gap-5">
-            <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="hover:text-white">Terms of Use</Link></li>
+            <li><Link href="/privacy-policy" className="red-line hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="red-line hover:text-white">Terms of Use</Link></li>
           </ul>
         </div>
       </div>
@@ -85,11 +85,11 @@ export function Footer({ s }: { s: SiteSettings }) {
 function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-white">{title}</h2>
-      <ul className="mt-5 space-y-3 text-sm">
+      <h2 className="font-display text-lg font-semibold text-white">{title}</h2>
+      <ul className="mt-5 space-y-3 text-base">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="transition-colors hover:text-white">{l.label}</Link>
+            <Link href={l.href} className="red-line transition-colors hover:text-white">{l.label}</Link>
           </li>
         ))}
       </ul>

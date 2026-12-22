@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { done, fail, str } from "@/lib/admin";
+import { requireUser } from "@/lib/auth";
+import { attempt, done, formInput, str } from "@/lib/admin";
+import { pages } from "@/lib/services";
 import { AdminPageHeader, Flash, Input, Panel, Textarea } from "@/components/admin/ui";
 import { SubmitButton } from "@/components/admin/client";
 import { MarkdownEditor } from "@/components/admin/MarkdownEditor";
@@ -14,16 +14,13 @@ async function save(fd: FormData) {
   "use server";
   const user = await requireUser();
   const id = str(fd, "id");
-  const title = str(fd, "title");
-  if (!title) fail(`/admin/pages/${id}`, "Title is required.");
-  await prisma.page.update({ where: { id }, data: { title, content: str(fd, "content"), seoTitle: str(fd, "seoTitle") || null, seoDescription: str(fd, "seoDescription") || null } });
-  await audit(user.id, "updated", "Page", id);
+  await attempt(`/admin/pages/${id}`, () => pages.update(id, formInput(fd), user));
   done(`/admin/pages/${id}`, "Page saved");
 }
 
 export default async function EditPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const page = await prisma.page.findUnique({ where: { id } });
+  const page = await pages.get(id);
   if (!page) notFound();
   return (
     <>

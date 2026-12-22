@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { UserRound } from "lucide-react";
 import type { TeamGroup } from "@prisma/client";
-import { prisma } from "@/lib/prisma";
-import { audit, requireUser } from "@/lib/auth";
-import { bool, done, fail, num, str } from "@/lib/admin";
-import { deleteUpload, fileFrom, saveUpload, UploadError } from "@/lib/storage";
+import { requireUser } from "@/lib/auth";
+import { attempt, bool, done, formWithChecks, str } from "@/lib/admin";
+import { fileFrom } from "@/lib/storage";
+import { teamMembers } from "@/lib/services";
 import { AdminPageHeader, Badge, Checkbox, EditLink, FileInput, Flash, Input, Panel, Select, Table, Textarea } from "@/components/admin/ui";
 import { ConfirmForm, DeleteButton, SubmitButton } from "@/components/admin/client";
 
@@ -17,46 +17,22 @@ async function save(fd: FormData) {
   const user = await requireUser();
   const id = str(fd, "id");
   const back = id ? `/admin/team?edit=${id}` : "/admin/team";
-  const g = str(fd, "group");
-  const group: TeamGroup = g === "MANAGEMENT" || g === "TECHNICAL" ? g : "BOARD";
-  const name = str(fd, "name");
-  const designation = str(fd, "designation");
-  if (!name || !designation) fail(back, "Name and designation are required.");
-
-  const existing = id ? await prisma.teamMember.findUnique({ where: { id } }) : null;
-  let photoUrl = existing?.photoUrl ?? null;
-  const file = fileFrom(fd, "photo");
-  try {
-    if (file) {
-      await deleteUpload(photoUrl);
-      photoUrl = (await saveUpload(file, "image")).url;
-    } else if (bool(fd, "removePhoto")) {
-      await deleteUpload(photoUrl);
-      photoUrl = null;
-    }
-  } catch (e) {
-    if (e instanceof UploadError) fail(back, e.message);
-    throw e;
-  }
-
-  const data = { name, designation, group, badge: str(fd, "badge") || null, photoUrl, bio: str(fd, "bio") || null, order: num(fd, "order"), active: bool(fd, "active") };
-  const m = id ? await prisma.teamMember.update({ where: { id }, data }) : await prisma.teamMember.create({ data });
-  await audit(user.id, id ? "updated" : "created", "TeamMember", m.id);
+  const input = formWithChecks(fd, ["active"]);
+  const photo = { file: fileFrom(fd, "photo"), remove: bool(fd, "removePhoto") };
+  await attempt(back, () => (id ? teamMembers.update(id, input, user, photo) : teamMembers.create(input, user, photo)));
   done("/admin/team");
 }
 
 async function remove(fd: FormData) {
   "use server";
   const user = await requireUser();
-  const m = await prisma.teamMember.delete({ where: { id: str(fd, "id") } }).catch(() => null);
-  if (m) await deleteUpload(m.photoUrl);
-  await audit(user.id, "deleted", "TeamMember", str(fd, "id"));
+  await attempt("/admin/team", () => teamMembers.remove(str(fd, "id"), user));
   done("/admin/team", "Member removed");
 }
 
 export default async function Team({ searchParams }: { searchParams: Promise<{ edit?: string; saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const items = await prisma.teamMember.findMany({ orderBy: [{ group: "asc" }, { order: "asc" }] });
+  const items = await teamMembers.list();
   const editing = items.find((x) => x.id === sp.edit);
   return (
     <>

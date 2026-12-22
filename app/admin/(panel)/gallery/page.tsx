@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Images } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { albums as albumService } from "@/lib/services";
 import { AdminPageHeader, Badge, Checkbox, Flash, Input, Panel } from "@/components/admin/ui";
 import { SubmitButton } from "@/components/admin/client";
 import { saveAlbum } from "./actions";
@@ -9,7 +9,7 @@ export const metadata = { title: "Gallery" };
 
 export default async function GalleryAdmin({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const sp = await searchParams;
-  const albums = await prisma.album.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }], include: { _count: { select: { media: true } }, media: { where: { type: "IMAGE" }, take: 1, orderBy: { order: "asc" } } } });
+  const albums = await albumService.list();
   return (
     <>
       <AdminPageHeader title="Gallery" description="Photo albums and videos from the project site." />

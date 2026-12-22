@@ -12,13 +12,16 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "demo:seed": "tsx prisma/demo-data.ts seed",
+    "demo:clean": "tsx prisma/demo-data.ts clean"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
+    "@vercel/blob": "2.8.2",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.17",
     "lucide-react": "^1.73.0",

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Newspaper, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { getCategories, getPosts } from "@/lib/data";
-import { cn } from "@/lib/utils";
 import { EmptyState, PageHero } from "@/components/site/primitives";
-import { NewsCard } from "@/components/site/NewsCard";
+import { NewsLead, NewsRow } from "@/components/site/NewsRow";
+import home from "@/components/site/home/home.module.css";
+import css from "@/components/site/pages.module.css";
 
 export const metadata: Metadata = { title: "News & Notices", description: "Latest news, notices and press releases from UMKHL Pvt. Ltd." };
 
@@ -29,73 +30,57 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
     return s ? `/news?${s}` : "/news";
   };
 
+  // The newest story leads the plain first page; filtered, searched and later pages are a straight list.
+  const featured = page === 1 && !q && !sp.category ? posts[0] : undefined;
+  const list = featured ? posts.slice(1) : posts;
+
   return (
     <>
-      <PageHero eyebrow="Newsroom" title="News & notices" description="Updates, announcements and press releases from UMKHL and the Mewa Khola Hydroelectric Project." crumbs={[{ label: "News" }]} />
-      <section className="section">
+      <PageHero title="News and notices" description="Updates, announcements and press releases from UMKHL and the Mewa Khola Hydroelectric Project." crumbs={[{ label: "News" }]} scene="grid" />
+      <section className={css.section}>
         <div className="container-x">
-          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <nav aria-label="Categories" className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-              <ul className="flex gap-2">
-                {[{ name: "All", slug: undefined as string | undefined }, ...categories].map((c) => {
-                  const active = (sp.category ?? undefined) === c.slug;
-                  return (
-                    <li key={c.name}>
-                      <Link
-                        href={href({ category: c.slug, page: undefined })}
-                        aria-current={active ? "page" : undefined}
-                        className={cn("block whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors", active ? "border-navy-900 bg-navy-900 text-white" : "border-line text-navy-900 hover:border-navy-900")}
-                      >
-                        {c.name}
-                      </Link>
-                    </li>
-                  );
-                })}
+          <div className={css.toolbar}>
+            <nav aria-label="Categories">
+              <ul className={css.filters}>
+                {[{ name: "All", slug: undefined as string | undefined }, ...categories].map((c) => (
+                  <li key={c.name}>
+                    <Link href={href({ category: c.slug, page: undefined })} aria-current={(sp.category ?? undefined) === c.slug ? "page" : undefined} className={`block ${css.filter}`}>
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
-            <form action="/news" className="relative w-full md:w-72">
+            <form action="/news" className={css.searchBox}>
               {sp.category && <input type="hidden" name="category" value={sp.category} />}
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-              <input type="search" name="q" defaultValue={q} placeholder="Search news…" aria-label="Search news" className="input rounded-full pl-10" />
+              <Search aria-hidden="true" />
+              <input type="search" name="q" defaultValue={q} placeholder="Search news" aria-label="Search news" />
             </form>
           </div>
 
-          {posts.length ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((p, i) => (
-                <NewsCard key={p.id} post={p} priority={i < 3} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState icon={<Newspaper className="size-5" />} title="No posts found" description={q ? `Nothing matched “${q}”. Try a different search.` : "There are no posts in this category yet."} />
+          {featured && <NewsLead post={featured} />}
+          {list.map((p) => (
+            <NewsRow key={p.id} post={p} />
+          ))}
+          {posts.length === 0 && (
+            <EmptyState title="No posts found" description={q ? `Nothing matched “${q}”. Try a different search.` : "There are no posts in this category yet."}>
+              <Link href="/news" className={home.textLink}>See all news</Link>
+            </EmptyState>
           )}
 
           {pages > 1 && (
-            <nav aria-label="Pagination" className="mt-12 flex items-center justify-center gap-2">
-              <PageLink disabled={page <= 1} href={href({ page: String(page - 1) })} label="Previous page">
-                <ChevronLeft className="size-4" />
-              </PageLink>
+            <nav aria-label="Pagination" className={css.pages}>
+              {page > 1 && <Link href={href({ page: page === 2 ? undefined : String(page - 1) })} className={css.filter}>Previous</Link>}
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-                <Link key={n} href={href({ page: n === 1 ? undefined : String(n) })} aria-current={n === page ? "page" : undefined} className={cn("grid size-10 place-items-center rounded-full text-sm font-semibold", n === page ? "bg-navy-900 text-white" : "text-navy-900 hover:bg-surface")}>
+                <Link key={n} href={href({ page: n === 1 ? undefined : String(n) })} aria-label={`Page ${n}`} aria-current={n === page ? "page" : undefined} className={css.filter}>
                   {n}
                 </Link>
               ))}
-              <PageLink disabled={page >= pages} href={href({ page: String(page + 1) })} label="Next page">
-                <ChevronRight className="size-4" />
-              </PageLink>
+              {page < pages && <Link href={href({ page: String(page + 1) })} className={css.filter}>Next</Link>}
             </nav>
           )}
         </div>
       </section>
     </>
-  );
-}
-
-function PageLink({ disabled, href, label, children }: { disabled: boolean; href: string; label: string; children: React.ReactNode }) {
-  if (disabled) return <span className="grid size-10 place-items-center rounded-full text-line" aria-hidden="true">{children}</span>;
-  return (
-    <Link href={href} aria-label={label} className="grid size-10 place-items-center rounded-full border border-line text-navy-900 hover:border-navy-900">
-      {children}
-    </Link>
   );
 }
