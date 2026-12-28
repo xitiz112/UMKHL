@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn, formatDate } from "@/lib/utils";
 import css from "./pages.module.css";
+import { img } from "@/lib/images";
 
 export type NewsCardPost = {
   slug: string;
@@ -38,7 +39,7 @@ export function NewsLead({ post }: { post: NewsCardPost }) {
   return (
     <article className={css.lead}>
       <div className={css.leadPhoto}>
-        <Image src={post.coverUrl || "/images/headworks-valley.jpg"} alt="" fill priority sizes="(min-width: 768px) 1600px, 300vw" className="object-cover" />
+        <Image src={post.coverUrl || img("headworks-valley.jpg")} alt="" fill priority sizes="(min-width: 768px) 1600px, 300vw" className="object-cover" />
       </div>
       <div>
         <div className={css.meta}>

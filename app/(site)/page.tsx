@@ -10,6 +10,7 @@ import { RiverSection } from "@/components/site/home/RiverSection";
 import { Stations, type Station } from "@/components/site/home/Stations";
 import { TunnelRoadmap } from "@/components/site/home/TunnelRoadmap";
 import css from "@/components/site/home/home.module.css";
+import { img } from "@/lib/images";
 
 export const revalidate = 300;
 
@@ -45,35 +46,35 @@ export default async function HomePage() {
   const stations: Station[] = [
     {
       name: "Headworks",
-      image: "/images/headworks-aerial.jpg",
+      image: img("headworks-aerial.jpg"),
       alt: "The weir, intake and settling basins on the Mewa Khola seen from above",
       figure: figure("Design discharge"),
       text: "A 30 m concrete-infilled boulder weir turns part of the river into two side intakes. There is no large reservoir: the plant runs on the river's own flow, and at least 1.07 m³/s always stays in the river.",
     },
     {
       name: "Settling basins",
-      image: "/images/settling-basin.jpg",
+      image: img("settling-basin.jpg"),
       alt: "Three long concrete settling basins full of water beside the river",
       figure: "3 × 65 m",
       text: "In three surface basins, each 65 m long, the water slows down so 93% of particles down to 0.15 mm settle out before they can wear the turbines.",
     },
     {
       name: "Headrace tunnel",
-      image: "/images/tunnel-inspection.jpg",
+      image: img("tunnel-inspection.jpg"),
       alt: "Engineers walking through the water-filled headrace tunnel",
       figure: figure("Headrace Tunnel"),
       text: stat("Headrace Tunnel")?.description || "The tunnel carries the water through the mountain.",
     },
     {
       name: "Powerhouse",
-      image: "/images/powerhouse-generators.jpg",
+      image: img("powerhouse-generators.jpg"),
       alt: "The three generating units inside the powerhouse",
       figure: figure("Turbine Type"),
       text: "A 531 m steel penstock drops the water 206.6 m to the surface powerhouse, where three vertical-axis Francis turbines of 17.2 MW each turn the generators.",
     },
     {
       name: "Grid",
-      image: "/images/switchyard-transformers.jpg",
+      image: img("switchyard-transformers.jpg"),
       alt: "Step-up transformers and the 132 kV switchyard beside the powerhouse",
       figure: figure("Transmission line"),
       text: "Transformers step the power up from 11 kV to 132 kV, and about 8 km of single-circuit line carries it to NEA's Dhungesanghu substation.",
@@ -205,7 +206,7 @@ export default async function HomePage() {
             <div className={css.newsGrid}>
               <article className={cn(css.story, css.leadStory)}>
                 <div className={css.leadPhoto}>
-                  <Image src={lead.coverUrl || "/images/headworks-valley.jpg"} alt="" fill sizes="(min-width: 1024px) 1600px, 300vw" className="object-cover" />
+                  <Image src={lead.coverUrl || img("headworks-valley.jpg")} alt="" fill sizes="(min-width: 1024px) 1600px, 300vw" className="object-cover" />
                 </div>
                 <time dateTime={lead.publishedAt?.toISOString()}>{formatDate(lead.publishedAt)}</time>
                 <h3><Link href={`/news/${lead.slug}`}>{lead.title}</Link></h3>

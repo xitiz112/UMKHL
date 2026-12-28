@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { getSettings } from "@/lib/settings";
 import { siteUrl } from "@/lib/utils";
 import "./globals.css";
+import { img } from "@/lib/images";
 
 // Fonts are self-hosted (variable woff2, latin subset) so builds never depend on reaching Google Fonts.
 // These two serve the admin panel; the public site uses Anek (see app/fonts.ts).
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: s.siteName,
       title: s.seoTitle,
       description: s.seoDescription,
-      images: [{ url: "/images/headworks-valley.jpg", width: 1600, height: 1200 }],
+      images: [{ url: img("headworks-valley.jpg"), width: 1600, height: 1200 }],
     },
     twitter: { card: "summary_large_image", title: s.seoTitle, description: s.seoDescription },
   };

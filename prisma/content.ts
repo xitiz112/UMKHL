@@ -80,7 +80,7 @@ export const TEAM = [
     name: "Er. Rajeshwar Shrestha",
     designation: "Executive Chairman & Principal Hydraulic Architect",
     badge: "Chair",
-    photoUrl: "/images/team/rajeshwar.jpg",
+    photoUrl: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/rajeshwar.jpg",
     bio: "M.Sc. Hydraulic Structures (IIT Roorkee). Former Chief Engineer at Nepal Electricity Authority with 28+ years steering mega RoR hydro projects across Koshi and Gandaki basins. Leads UMKHL strategic risk management and concession lifecycle.",
   },
   {
@@ -88,7 +88,7 @@ export const TEAM = [
     name: "Dr. Aruna Karki",
     designation: "Independent Director & Environmental Governance",
     badge: "ESG",
-    photoUrl: "/images/team/aruna.jpg",
+    photoUrl: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/aruna.jpg",
     bio: "Ph.D. in Alpine Hydrology & Riparian Ecology. Policy advisor to the Ministry of Forests and Environment. Directs the Environmental Impact Assessment (EIA) compliance, fish-ladder hydraulics, and strict 10% statutory environmental flow protocol.",
   },
   {
@@ -96,7 +96,7 @@ export const TEAM = [
     name: "Sunita Baral, CFA",
     designation: "Managing Director & Chief Financial Officer",
     badge: "CFO",
-    photoUrl: "/images/team/sunita.jpg",
+    photoUrl: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/sunita.jpg",
     bio: "Chartered Financial Analyst and prominent infrastructure debt architect. Formerly Senior Energy Portfolio Director at Nabil Capital. Structured and concluded the NPR 6.75B banking consortium loan facility for the Mewa Khola hydro development.",
   },
   {
@@ -104,7 +104,7 @@ export const TEAM = [
     name: "Er. Bikram Thapa",
     designation: "Project Director (Civil & Subterranean Works)",
     badge: "Resident",
-    photoUrl: "/images/team/bikram.jpg",
+    photoUrl: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/bikram.jpg",
     bio: "B.E. Civil (Pulchowk Campus), Fellow in Himalayan Subterranean Tunneling. Oversees 14+ km of active tunnel heading and desander excavation. Stationed full-time at the Taplejung Base Camp commanding civil execution crews.",
   },
 ];

@@ -1179,7 +1179,7 @@
       "designation": "Executive Chairman & Principal Hydraulic Architect",
       "group": "BOARD",
       "badge": "Chair",
-      "photoUrl": "/images/team/rajeshwar.jpg",
+      "photoUrl": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/rajeshwar.jpg",
       "bio": "M.Sc. Hydraulic Structures (IIT Roorkee). Former Chief Engineer at Nepal Electricity Authority with 28+ years steering mega RoR hydro projects across Koshi and Gandaki basins. Leads UMKHL strategic risk management and concession lifecycle.",
       "order": 0,
       "active": true
@@ -1190,7 +1190,7 @@
       "designation": "Independent Director & Environmental Governance",
       "group": "BOARD",
       "badge": "ESG",
-      "photoUrl": "/images/team/aruna.jpg",
+      "photoUrl": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/aruna.jpg",
       "bio": "Ph.D. in Alpine Hydrology & Riparian Ecology. Policy advisor to the Ministry of Forests and Environment. Directs the Environmental Impact Assessment (EIA) compliance, fish-ladder hydraulics, and strict 10% statutory environmental flow protocol.",
       "order": 1,
       "active": true
@@ -1201,7 +1201,7 @@
       "designation": "Managing Director & Chief Financial Officer",
       "group": "MANAGEMENT",
       "badge": "CFO",
-      "photoUrl": "/images/team/sunita.jpg",
+      "photoUrl": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/sunita.jpg",
       "bio": "Chartered Financial Analyst and prominent infrastructure debt architect. Formerly Senior Energy Portfolio Director at Nabil Capital. Structured and concluded the NPR 6.75B banking consortium loan facility for the Mewa Khola hydro development.",
       "order": 2,
       "active": true
@@ -1212,7 +1212,7 @@
       "designation": "Project Director (Civil & Subterranean Works)",
       "group": "TECHNICAL",
       "badge": "Resident",
-      "photoUrl": "/images/team/bikram.jpg",
+      "photoUrl": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/team/bikram.jpg",
       "bio": "B.E. Civil (Pulchowk Campus), Fellow in Himalayan Subterranean Tunneling. Oversees 14+ km of active tunnel heading and desander excavation. Stationed full-time at the Taplejung Base Camp commanding civil execution crews.",
       "order": 3,
       "active": true
@@ -1262,7 +1262,7 @@
       "slug": "welcome-to-the-new-umkhl-website",
       "excerpt": "Our redesigned website brings together project information, news, notices and documents about the Mewa Khola Hydroelectric Project.",
       "content": "We're pleased to launch the new UMKHL website.\n\nHere you'll find an overview of the **50 MW Mewa Khola Hydroelectric Project**, its salient features, photos from the project site, and the latest news and notices.\n\nFor enquiries, please use our [contact page](/contact).",
-      "coverUrl": "/images/headworks-valley.jpg",
+      "coverUrl": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-valley.jpg",
       "status": "PUBLISHED",
       "publishedAt": "2026-11-15T04:50:00.881Z",
       "seoTitle": null,
@@ -1279,7 +1279,7 @@
       "slug": "headrace-tunnel-excavation-crosses-4-km-milestone",
       "excerpt": "UMKHL engineering team reports breakthrough progress through high-strength metamorphic rock formations with zero reportable safety lost-time incidents.",
       "content": "UMKHL engineering team reports breakthrough progress through high-strength metamorphic rock formations with zero reportable safety lost-time incidents.",
-      "coverUrl": "/images/tunnel-inspection.jpg",
+      "coverUrl": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tunnel-inspection.jpg",
       "status": "PUBLISHED",
       "publishedAt": "2024-08-25T04:15:00.000Z",
       "seoTitle": null,
@@ -1331,7 +1331,7 @@
       "title": "Project site",
       "slug": "construction-site",
       "description": "Headworks, settling basins, headrace tunnel, powerhouse and switchyard of the Mewa Khola Hydroelectric Project.",
-      "coverUrl": "/images/headworks-valley.jpg",
+      "coverUrl": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-valley.jpg",
       "dateLabel": "",
       "order": 0,
       "published": true,
@@ -1341,7 +1341,7 @@
           "id": "media_site_00",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/headworks-valley.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-valley.jpg",
           "caption": "Headworks, weir and settling basins in the Mewa Khola valley",
           "order": 0
         },
@@ -1349,7 +1349,7 @@
           "id": "media_site_01",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/headworks-aerial.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-aerial.jpg",
           "caption": "Weir, intake and settling basins from above",
           "order": 1
         },
@@ -1357,7 +1357,7 @@
           "id": "media_site_02",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/settling-basin.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/settling-basin.jpg",
           "caption": "The three surface settling basins",
           "order": 2
         },
@@ -1365,7 +1365,7 @@
           "id": "media_site_03",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/tunnel-inspection.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tunnel-inspection.jpg",
           "caption": "Engineers inspecting the headrace tunnel",
           "order": 3
         },
@@ -1373,7 +1373,7 @@
           "id": "media_site_04",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/tunnel-lined.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tunnel-lined.jpg",
           "caption": "Concrete-lined section of the headrace tunnel",
           "order": 4
         },
@@ -1381,7 +1381,7 @@
           "id": "media_site_05",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/tunnel-shotcrete.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tunnel-shotcrete.jpg",
           "caption": "Shotcrete-supported section of the headrace tunnel",
           "order": 5
         },
@@ -1389,7 +1389,7 @@
           "id": "media_site_06",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/powerhouse-penstock.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/powerhouse-penstock.jpg",
           "caption": "The penstock running down to the powerhouse",
           "order": 6
         },
@@ -1397,7 +1397,7 @@
           "id": "media_site_07",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/powerhouse-generators.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/powerhouse-generators.jpg",
           "caption": "The three generating units inside the powerhouse",
           "order": 7
         },
@@ -1405,7 +1405,7 @@
           "id": "media_site_08",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/tailrace-outlet.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tailrace-outlet.jpg",
           "caption": "Tailrace outlet returning water to the Mewa Khola",
           "order": 8
         },
@@ -1413,7 +1413,7 @@
           "id": "media_site_09",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/switchyard-transformers.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/switchyard-transformers.jpg",
           "caption": "Step-up transformers and the 132 kV switchyard",
           "order": 9
         },
@@ -1421,7 +1421,7 @@
           "id": "media_site_10",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/switchyard-construction.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/switchyard-construction.jpg",
           "caption": "The 132 kV switchyard under construction",
           "order": 10
         },
@@ -1429,7 +1429,7 @@
           "id": "media_site_11",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/switchyard-dusk.jpg",
+          "url": "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/switchyard-dusk.jpg",
           "caption": "The switchyard lit at dusk",
           "order": 11
         }

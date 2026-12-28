@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { img } from "@/lib/images";
 
 /** Project site photos shown as a 2-column, 3-row mosaic (Company Profile). */
 export const SITE_MOSAIC = [
-  { src: "/images/headworks-valley.jpg", caption: "Headworks", alt: "The weir, intake and settling basins in the Mewa Khola valley", cls: "row-span-2" },
-  { src: "/images/powerhouse-generators.jpg", caption: "Generating units", alt: "The three generating units inside the powerhouse", cls: "" },
-  { src: "/images/switchyard-transformers.jpg", caption: "132 kV switchyard", alt: "Step-up transformers and the switchyard beside the powerhouse", cls: "" },
-  { src: "/images/tunnel-lined.jpg", caption: "Headrace tunnel", alt: "Concrete-lined section of the headrace tunnel", cls: "row-span-2" },
+  { src: img("headworks-valley.jpg"), caption: "Headworks", alt: "The weir, intake and settling basins in the Mewa Khola valley", cls: "row-span-2" },
+  { src: img("powerhouse-generators.jpg"), caption: "Generating units", alt: "The three generating units inside the powerhouse", cls: "" },
+  { src: img("switchyard-transformers.jpg"), caption: "132 kV switchyard", alt: "Step-up transformers and the switchyard beside the powerhouse", cls: "" },
+  { src: img("tunnel-lined.jpg"), caption: "Headrace tunnel", alt: "Concrete-lined section of the headrace tunnel", cls: "row-span-2" },
 ];
 
 export function ImageMosaic({ className }: { className?: string }) {

@@ -92,18 +92,18 @@ export const SALIENT_FEATURES: { group: string; parameter: string; value: string
 ];
 
 export const GALLERY = [
-  { url: "/images/headworks-valley.jpg", caption: "Headworks, weir and settling basins in the Mewa Khola valley" },
-  { url: "/images/headworks-aerial.jpg", caption: "Weir, intake and settling basins from above" },
-  { url: "/images/settling-basin.jpg", caption: "The three surface settling basins" },
-  { url: "/images/tunnel-inspection.jpg", caption: "Engineers inspecting the headrace tunnel" },
-  { url: "/images/tunnel-lined.jpg", caption: "Concrete-lined section of the headrace tunnel" },
-  { url: "/images/tunnel-shotcrete.jpg", caption: "Shotcrete-supported section of the headrace tunnel" },
-  { url: "/images/powerhouse-penstock.jpg", caption: "The penstock running down to the powerhouse" },
-  { url: "/images/powerhouse-generators.jpg", caption: "The three generating units inside the powerhouse" },
-  { url: "/images/tailrace-outlet.jpg", caption: "Tailrace outlet returning water to the Mewa Khola" },
-  { url: "/images/switchyard-transformers.jpg", caption: "Step-up transformers and the 132 kV switchyard" },
-  { url: "/images/switchyard-construction.jpg", caption: "The 132 kV switchyard under construction" },
-  { url: "/images/switchyard-dusk.jpg", caption: "The switchyard lit at dusk" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-valley.jpg", caption: "Headworks, weir and settling basins in the Mewa Khola valley" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-aerial.jpg", caption: "Weir, intake and settling basins from above" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/settling-basin.jpg", caption: "The three surface settling basins" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tunnel-inspection.jpg", caption: "Engineers inspecting the headrace tunnel" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tunnel-lined.jpg", caption: "Concrete-lined section of the headrace tunnel" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tunnel-shotcrete.jpg", caption: "Shotcrete-supported section of the headrace tunnel" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/powerhouse-penstock.jpg", caption: "The penstock running down to the powerhouse" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/powerhouse-generators.jpg", caption: "The three generating units inside the powerhouse" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/tailrace-outlet.jpg", caption: "Tailrace outlet returning water to the Mewa Khola" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/switchyard-transformers.jpg", caption: "Step-up transformers and the 132 kV switchyard" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/switchyard-construction.jpg", caption: "The 132 kV switchyard under construction" },
+  { url: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/switchyard-dusk.jpg", caption: "The switchyard lit at dusk" },
 ];
 
 export const PROJECT_OVERVIEW = "The Mewa Khola Hydroelectric Project is a **run-of-river** scheme on the Mewa Khola in Taplejung district, eastern Nepal. A 30 m concrete-infilled boulder weir at Meringden turns the river into two side intakes, and three surface settling basins remove sediment down to 0.15 mm.\n\nThe water then travels through a **4,793 m headrace tunnel**, a surge shaft and a **531 m steel penstock** to a surface powerhouse in Mikwakhola. There, three vertical-axis Francis turbines use a gross head of **206.60 m** and a design discharge of **30.48 m³/s** to generate up to **50 MW**.\n\nPower is stepped up to 132 kV and carried about **8 km** on a single-circuit line to the Nepal Electricity Authority's Dhungesanghu substation.";

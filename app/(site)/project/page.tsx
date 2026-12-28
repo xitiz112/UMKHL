@@ -9,6 +9,7 @@ import { PageHero, Prose, SectionHeading } from "@/components/site/primitives";
 import { SalientFeaturesTable } from "@/components/site/SalientFeaturesTable";
 import home from "@/components/site/home/home.module.css";
 import css from "@/components/site/pages.module.css";
+import { img } from "@/lib/images";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -101,7 +102,7 @@ export default async function ProjectPage() {
       </section>
 
       <div className={css.panorama}>
-        <Image src="/images/powerhouse-penstock.jpg" alt="The penstock running down the hillside to the powerhouse beside the Mewa Khola" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 60%" }} />
+        <Image src={img("powerhouse-penstock.jpg")} alt="The penstock running down the hillside to the powerhouse beside the Mewa Khola" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 60%" }} />
       </div>
     </>
   );

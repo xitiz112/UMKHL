@@ -113,7 +113,7 @@ async function main() {
         excerpt: "Our redesigned website brings together project information, news, notices and documents about the Mewa Khola Hydroelectric Project.",
         content:
           "We're pleased to launch the new UMKHL website.\n\nHere you'll find an overview of the **50 MW Mewa Khola Hydroelectric Project**, its salient features, photos from the project site, and the latest news and notices.\n\nFor enquiries, please use our [contact page](/contact).",
-        coverUrl: "/images/headworks-valley.jpg",
+        coverUrl: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-valley.jpg",
         status: "PUBLISHED",
         publishedAt: new Date(),
         categoryId: news?.id,
@@ -128,7 +128,7 @@ async function main() {
         title: "Project site",
         slug: "construction-site",
         description: "Headworks, settling basins, headrace tunnel, powerhouse and switchyard of the Mewa Khola Hydroelectric Project.",
-        coverUrl: "/images/headworks-valley.jpg",
+        coverUrl: "https://f0ezsjw4wzaawgxf.public.blob.vercel-storage.com/images/headworks-valley.jpg",
         media: { create: GALLERY.map((m, i) => ({ ...m, order: i })) },
       },
     });
