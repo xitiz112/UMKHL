@@ -51,7 +51,7 @@ export const defaultSettings: SiteSettings = {
   phone: "+977-985-1062550",
   address: "Anamnagar, Kathmandu, Nepal",
   officeHours: "Sunday – Friday, 9:00 AM – 5:00 PM",
-  siteOfficeAddress: "Meringden & Maiwakhola, Taplejung, Koshi Province, Nepal",
+  siteOfficeAddress: "Meringden & Mikwakhola, Taplejung, Koshi Province, Nepal",
   siteOfficePhone: "",
   siteOfficeEmail: "",
   siteOfficeHours: "Open Daily / Site Operations Active",
@@ -75,9 +75,9 @@ export const defaultSettings: SiteSettings = {
     "Bordering East | Sikkim, India",
     "Bordering West | Sankhuwasabha",
     "Bordering South | Panchthar & Tehrathum",
-    "Local Municipalities | Meringden & Maiwakhola",
+    "Local Municipalities | Meringden & Mikwakhola",
   ].join("\n"),
-  featureImageCaption: "Adit-2 Face Penetration | 4.82 km Low Pressure Tunnel",
+  featureImageCaption: "Headrace tunnel | 4.79 km inverted-D tunnel",
   featuresUpdated: "Q1 2025",
   ctaEyebrow: "Direct Project Office Inquiries",
   ctaTitle: "Partner With Nepal's Fast-Track Energy Infrastructure",
@@ -96,7 +96,7 @@ export const defaultSettings: SiteSettings = {
     "Business | Hydropower development & generation",
     "Employees | ",
   ].join("\n"),
-  contractingIntro: "Tier-1 EPC and civil engineering specialists executing mountain tunneling, electro-mechanical design, and high-voltage transmission.",
+  contractingIntro: "Six contract lots cover the civil, electromechanical, hydromechanical and transmission works, supervised by Underground Space Engineering Pvt. Ltd. as the Engineer.",
 };
 
 /**

@@ -3,20 +3,19 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { applyHomeContent } from "./apply-home-content";
+import { GALLERY, PROJECT_OVERVIEW, SALIENT_FEATURES } from "./salient-features";
 
 const prisma = new PrismaClient();
 
 const ABOUT = `## Who we are
 
-Mewa Khola Hydroelectric Project (MeKHP) is a run-of-River (RoR) type project with an installed capacity of **50 MW** using a design discharge of **33.0 m³/sec** and gross head of **198.78 m**, located in Taplejung district of Province 1 (now Koshi Province, previously Mechi zone in the Eastern Development Region) of Nepal.
+Mewa Khola Hydroelectric Project (MeKHP) is a run-of-River (RoR) type project with an installed capacity of **50 MW** using a design discharge of **30.48 m³/s** and gross head of **206.60 m**, located in Taplejung district of Province 1 (now Koshi Province, previously Mechi zone in the Eastern Development Region) of Nepal.
 
 The district is bordered by India in the east and north, Sankhuwasabha in the west, and Panchthar and Terhathum districts in the south.
 
 UMKHL Pvt. Ltd. is developing the project to add clean, renewable electricity to Nepal's national grid through a 132 kV transmission line.`;
 
-const PROJECT = `The Mewa Khola Hydroelectric Project is a **run-of-river** scheme on the Mewa Khola in Taplejung district, eastern Nepal. Water is diverted at the headworks, conveyed through a headrace tunnel and dropped through a gross head of **198.78 m** to the powerhouse, generating up to **50 MW** with a design discharge of **33.0 m³/s**.
-
-Power is evacuated to the national grid through a **132 kV transmission line**.`;
+const PROJECT = PROJECT_OVERVIEW;
 
 const VISION = `To be a trusted developer of clean, renewable hydropower that strengthens Nepal's energy security and benefits local communities.`;
 const MISSION = `To build and operate the Mewa Khola Hydroelectric Project safely, responsibly and efficiently, delivering reliable clean energy to the national grid and lasting value to shareholders and the people of Taplejung.`;
@@ -69,27 +68,17 @@ async function main() {
     await prisma.stat.createMany({
       data: [
         { label: "Installed capacity", value: "50", unit: "MW", icon: "zap", order: 0 },
-        { label: "Gross head", value: "198.78", unit: "m", icon: "mountain", order: 1 },
-        { label: "Design discharge", value: "33.0", unit: "m³/s", icon: "droplets", order: 2 },
+        { label: "Gross head", value: "206.60", unit: "m", icon: "mountain", description: "Rated net head 193.25 m.", order: 1 },
+        { label: "Design discharge", value: "30.48", unit: "m³/s", icon: "droplets", order: 2 },
         { label: "Transmission line", value: "132", unit: "kV", icon: "cable", order: 3 },
       ],
     });
   }
 
-  // Salient features (only values confirmed on the current website; add the rest from the admin panel)
+  // Salient features from the October 2024 progress report
   if ((await prisma.salientFeature.count()) === 0) {
     await prisma.salientFeature.createMany({
-      data: [
-        { group: "General", parameter: "Project name", value: "Mewa Khola Hydroelectric Project (MeKHP)", order: 0 },
-        { group: "General", parameter: "Project type", value: "Run-of-river (RoR)", highlight: true, order: 1 },
-        { group: "General", parameter: "River", value: "Mewa Khola", order: 2 },
-        { group: "Location", parameter: "District", value: "Taplejung", highlight: true, order: 3 },
-        { group: "Location", parameter: "Province", value: "Koshi Province (formerly Province 1)", order: 4 },
-        { group: "Hydrology", parameter: "Design discharge", value: "33.0", unit: "m³/s", order: 5 },
-        { group: "Generation", parameter: "Installed capacity", value: "50", unit: "MW", highlight: true, order: 6 },
-        { group: "Generation", parameter: "Gross head", value: "198.78", unit: "m", order: 7 },
-        { group: "Transmission", parameter: "Transmission line voltage", value: "132", unit: "kV", highlight: true, order: 8 },
-      ],
+      data: SALIENT_FEATURES.map((f, i) => ({ ...f, order: i })),
     });
   }
 
@@ -124,7 +113,7 @@ async function main() {
         excerpt: "Our redesigned website brings together project information, news, notices and documents about the Mewa Khola Hydroelectric Project.",
         content:
           "We're pleased to launch the new UMKHL website.\n\nHere you'll find an overview of the **50 MW Mewa Khola Hydroelectric Project**, its salient features, photos from the project site, and the latest news and notices.\n\nFor enquiries, please use our [contact page](/contact).",
-        coverUrl: "/images/river.jpg",
+        coverUrl: "/images/headworks-valley.jpg",
         status: "PUBLISHED",
         publishedAt: new Date(),
         categoryId: news?.id,
@@ -132,25 +121,15 @@ async function main() {
     });
   }
 
-  // Gallery album with photos from the current website
+  // Gallery album with photos of the project site
   if ((await prisma.album.count()) === 0) {
     await prisma.album.create({
       data: {
-        title: "Construction site",
+        title: "Project site",
         slug: "construction-site",
-        description: "Headworks, tunnel and powerhouse construction on the Mewa Khola.",
-        coverUrl: "/images/site3.jpg",
-        media: {
-          create: [
-            { url: "/images/site3.jpg", caption: "Desander and headworks beside the Mewa Khola", order: 0 },
-            { url: "/images/tunnel.jpg", caption: "Inside the headrace tunnel", order: 1 },
-            { url: "/images/site4.jpg", caption: "Headworks structure under construction", order: 2 },
-            { url: "/images/river.jpg", caption: "The Mewa Khola at the headworks", order: 3 },
-            { url: "/images/site1.jpg", caption: "Powerhouse area works", order: 4 },
-            { url: "/images/site2.jpg", caption: "Reinforcement and formwork", order: 5 },
-            { url: "/images/mountains.jpg", caption: "Forested hills above the project site", order: 6 },
-          ],
-        },
+        description: "Headworks, settling basins, headrace tunnel, powerhouse and switchyard of the Mewa Khola Hydroelectric Project.",
+        coverUrl: "/images/headworks-valley.jpg",
+        media: { create: GALLERY.map((m, i) => ({ ...m, order: i })) },
       },
     });
   }

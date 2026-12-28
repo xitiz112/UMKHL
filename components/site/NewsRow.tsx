@@ -38,7 +38,7 @@ export function NewsLead({ post }: { post: NewsCardPost }) {
   return (
     <article className={css.lead}>
       <div className={css.leadPhoto}>
-        <Image src={post.coverUrl || "/images/river.jpg"} alt="" fill priority sizes="(min-width: 768px) 1600px, 300vw" className="object-cover" />
+        <Image src={post.coverUrl || "/images/headworks-valley.jpg"} alt="" fill priority sizes="(min-width: 768px) 1600px, 300vw" className="object-cover" />
       </div>
       <div>
         <div className={css.meta}>

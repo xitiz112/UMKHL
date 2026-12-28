@@ -22,7 +22,7 @@
       "id": "cmwhcvmlk0004yagh9y57awcp",
       "slug": "project",
       "title": "Project Overview",
-      "content": "The Mewa Khola Hydroelectric Project is a **run-of-river** scheme on the Mewa Khola in Taplejung district, eastern Nepal. Water is diverted at the headworks, conveyed through a headrace tunnel and dropped through a gross head of **198.78 m** to the powerhouse, generating up to **50 MW** with a design discharge of **33.0 m³/s**.\n\nPower is evacuated to the national grid through a **132 kV transmission line**.",
+      "content": "The Mewa Khola Hydroelectric Project is a **run-of-river** scheme on the Mewa Khola in Taplejung district, eastern Nepal. A 30 m concrete-infilled boulder weir at Meringden turns the river into two side intakes, and three surface settling basins remove sediment down to 0.15 mm.\n\nThe water then travels through a **4,793 m headrace tunnel**, a surge shaft and a **531 m steel penstock** to a surface powerhouse in Mikwakhola. There, three vertical-axis Francis turbines use a gross head of **206.60 m** and a design discharge of **30.48 m³/s** to generate up to **50 MW**.\n\nPower is stepped up to 132 kV and carried about **8 km** on a single-circuit line to the Nepal Electricity Authority's Dhungesanghu substation.",
       "seoTitle": null,
       "seoDescription": null,
       "updatedAt": "2026-11-15T04:50:00.872Z"
@@ -49,7 +49,7 @@
       "id": "cmwhcvmle0001yaghqdq4w5wn",
       "slug": "about",
       "title": "About Us",
-      "content": "**United Mewa Khola Hydropower Limited (UMKHL)** is developing the **50 MW Mewa Khola Hydroelectric Project (MeKHP)**, a run-of-river scheme engineered using a design discharge of 33.0 m³/sec and gross head of 198.78 m.\n\nThe project is geographically situated in the rugged Taplejung district of Koshi Province (formerly Mechi zone, Eastern Development Region) of Nepal. This strategic mountain district borders the Tibet Autonomous Region of China to the north, India's Sikkim state to the east, Sankhuwasabha in the west, and Panchthar and Tehrathum districts in the south.",
+      "content": "**United Mewa Khola Hydropower Limited (UMKHL)** is developing the **50 MW Mewa Khola Hydroelectric Project (MeKHP)**, a run-of-river scheme engineered using a design discharge of 30.48 m³/s and a gross head of 206.60 m.\n\nThe project is geographically situated in the rugged Taplejung district of Koshi Province (formerly Mechi zone, Eastern Development Region) of Nepal. This strategic mountain district borders the Tibet Autonomous Region of China to the north, India's Sikkim state to the east, Sankhuwasabha in the west, and Panchthar and Tehrathum districts in the south.",
       "seoTitle": null,
       "seoDescription": null,
       "updatedAt": "2026-11-15T08:38:07.247Z"
@@ -68,27 +68,27 @@
     {
       "id": "cmwhl0z2u0001ya5dvjff47i8",
       "label": "Headrace Tunnel",
-      "value": "4,820",
+      "value": "4,793",
       "unit": "m",
-      "description": "Modified horseshoe low-pressure rock tunnel driven through high-strength gneiss strata.",
+      "description": "Inverted-D tunnel, 5 m wide and 5 m high, supported with shotcrete and concrete lining according to rock class.",
       "icon": "route",
       "order": 1
     },
     {
       "id": "cmwhl0z2v0002ya5dwf3ox0zc",
       "label": "Turbine Type",
-      "value": "2 × Pelton",
+      "value": "3 × Francis",
       "unit": "",
-      "description": "Vertical axis 6-nozzle high-efficiency impulse runners manufactured to withstand sand abrasion.",
+      "description": "Vertical-axis Francis turbines running at 600 rpm, each rated 17.2 MW on 10 m³/s of water.",
       "icon": "sliders",
       "order": 2
     },
     {
       "id": "cmwhl0z2w0003ya5dywe2tker",
       "label": "Transmission",
-      "value": "18.5",
+      "value": "8",
       "unit": "km",
-      "description": "Double-circuit 132 kV transmission corridor linking the powerhouse to Dhungesanghu Hub.",
+      "description": "About 8 km of single-circuit 132 kV line from the powerhouse switchyard to NEA's Dhungesanghu substation.",
       "icon": "plug",
       "order": 3
     },
@@ -104,16 +104,16 @@
     {
       "id": "cmwhcvmln0008yagh3s5dusy0",
       "label": "Gross head",
-      "value": "198.78",
+      "value": "206.60",
       "unit": "m",
-      "description": "",
+      "description": "Rated net head 193.25 m.",
       "icon": "mountain",
       "order": 11
     },
     {
       "id": "cmwhcvmln0009yagh4ws8l4sz",
       "label": "Design discharge",
-      "value": "33.0",
+      "value": "30.48",
       "unit": "m³/s",
       "description": "",
       "icon": "droplets",
@@ -132,22 +132,22 @@
   "keyFeatures": [
     {
       "id": "cmwhl0z2y0004ya5dqcbyyv5y",
-      "title": "50.0 MW Output",
-      "description": "Twin 25 MW vertical Pelton turbines operating under 198.8 m gross head.",
+      "title": "50 MW from three units",
+      "description": "Three vertical-axis Francis turbines of 17.2 MW each, working under a 206.6 m gross head (193.25 m net).",
       "icon": "zap",
       "order": 0
     },
     {
       "id": "cmwhl0z2y0005ya5dlpmrfo2u",
-      "title": "132 kV Intertie",
-      "description": "18.5 km double-circuit transmission direct to Dhungesanghu Substation.",
+      "title": "132 kV to the grid",
+      "description": "About 8 km of single-circuit 132 kV line to NEA's Dhungesanghu substation.",
       "icon": "cable",
       "order": 1
     },
     {
       "id": "cmwhl0z2y0006ya5d53p864br",
-      "title": "Run-of-River (RoR)",
-      "description": "Eco-conscious diversion preserving aquatic lifecycle and riverbed ecology.",
+      "title": "Run-of-river",
+      "description": "A 6 m weir diverts up to 30.48 m³/s. At least 1.07 m³/s always stays in the river as compensation flow.",
       "icon": "droplets",
       "order": 2
     }
@@ -219,126 +219,889 @@
       "active": true
     },
     {
-      "id": "cmwhl0z32000iya5duwpkvh0t",
-      "name": "Tundi Construction Ltd.",
+      "id": "partner_c0",
+      "name": "South Asian Infrastructure Pvt. Ltd.",
       "type": "CONTRACTOR",
-      "shortName": "TRC",
+      "shortName": "SAI",
       "role": "",
-      "description": "Lead Main Civil Works Contractor • Headrace Tunnel & Powerhouse Cavern",
-      "tag": "Civil Contract: Active",
+      "description": "Lot 1 • Headrace tunnel and surge shaft",
+      "tag": "Civil works, 900 days from April 2021",
       "logoUrl": null,
       "website": null,
       "order": 5,
       "active": true
     },
     {
-      "id": "cmwhl0z32000jya5d8av9xsyu",
-      "name": "South Asian Infrastructure",
+      "id": "partner_c1",
+      "name": "Ramechhap Sherpa Construction Pvt. Ltd.",
       "type": "CONTRACTOR",
-      "shortName": "SAI",
+      "shortName": "RSC",
       "role": "",
-      "description": "Hydro-Mechanical & Penstock Piping Erection Specialists",
-      "tag": "HM Contract: Active",
+      "description": "Lot 2 • Headworks",
+      "tag": "Civil works, 720 days from February 2022",
       "logoUrl": null,
       "website": null,
       "order": 6,
       "active": true
     },
     {
-      "id": "cmwhl0z32000kya5d5q02zmru",
-      "name": "TSC Power Systems",
+      "id": "partner_c2",
+      "name": "Himalayan Construction",
       "type": "CONTRACTOR",
-      "shortName": "TSC",
+      "shortName": "HC",
       "role": "",
-      "description": "Electro-Mechanical Equipment & 132 kV Switchyard Integration",
-      "tag": "EM Contract: Active",
+      "description": "Lot 3 • Penstock and powerhouse",
+      "tag": "Civil works, 660 days from February 2022",
       "logoUrl": null,
       "website": null,
       "order": 7,
+      "active": true
+    },
+    {
+      "id": "partner_c3",
+      "name": "Troyer SpA, Italy & Troyer Hydro Pvt. Ltd., India",
+      "type": "CONTRACTOR",
+      "shortName": "Troyer",
+      "role": "",
+      "description": "Lot 4 • Electromechanical works",
+      "tag": "607 days from August 2022",
+      "logoUrl": null,
+      "website": null,
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "partner_c4",
+      "name": "Dawn Hydromechanical Works Pvt. Ltd.",
+      "type": "CONTRACTOR",
+      "shortName": "Dawn",
+      "role": "",
+      "description": "Lot 5 • Hydromechanical works",
+      "tag": "447 days from January 2023",
+      "logoUrl": null,
+      "website": null,
+      "order": 9,
+      "active": true
+    },
+    {
+      "id": "partner_c5",
+      "name": "Pabitra Engineering Concern Pvt. Ltd.",
+      "type": "CONTRACTOR",
+      "shortName": "PEC",
+      "role": "",
+      "description": "Lot 6 • Transmission line",
+      "tag": "390 days from February 2023",
+      "logoUrl": null,
+      "website": null,
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "partner_c6",
+      "name": "Underground Space Engineering Pvt. Ltd.",
+      "type": "CONTRACTOR",
+      "shortName": "USE",
+      "role": "",
+      "description": "The Engineer • Construction and management supervision consultant for all six lots",
+      "tag": "",
+      "logoUrl": null,
+      "website": null,
+      "order": 11,
       "active": true
     }
   ],
   "salientFeatures": [
     {
-      "id": "cmwhcvmlo000byaghmenx2abd",
-      "group": "General",
-      "parameter": "Project name",
-      "value": "Mewa Khola Hydroelectric Project (MeKHP)",
+      "id": "sf_000",
+      "group": "Location",
+      "parameter": "Project type",
+      "value": "Run-of-river",
       "unit": "",
-      "highlight": false,
+      "highlight": true,
       "order": 0
     },
     {
-      "id": "cmwhcvmlo000cyaghwot0xmlt",
-      "group": "General",
-      "parameter": "Project type",
-      "value": "Run-of-river (RoR)",
-      "unit": "",
-      "highlight": true,
-      "order": 1
-    },
-    {
-      "id": "cmwhcvmlo000dyagh4upmhruf",
-      "group": "General",
+      "id": "sf_001",
+      "group": "Location",
       "parameter": "River",
       "value": "Mewa Khola",
       "unit": "",
       "highlight": false,
-      "order": 2
+      "order": 1
     },
     {
-      "id": "cmwhcvmlo000eyaghr84fs0q8",
+      "id": "sf_002",
       "group": "Location",
       "parameter": "District",
       "value": "Taplejung",
       "unit": "",
       "highlight": true,
+      "order": 2
+    },
+    {
+      "id": "sf_003",
+      "group": "Location",
+      "parameter": "Province",
+      "value": "Koshi Province (Province No. 1)",
+      "unit": "",
+      "highlight": false,
       "order": 3
     },
     {
-      "id": "cmwhcvmlo000fyagh0l68ys91",
+      "id": "sf_004",
       "group": "Location",
-      "parameter": "Province",
-      "value": "Koshi Province (formerly Province 1)",
+      "parameter": "Headworks area",
+      "value": "Meringden Rural Municipality (previously Thukima and Lingtep VDCs)",
       "unit": "",
       "highlight": false,
       "order": 4
     },
     {
-      "id": "cmwhcvmlo000gyaghc1p5vbn1",
-      "group": "Hydrology",
-      "parameter": "Design discharge",
-      "value": "33.0",
-      "unit": "m³/s",
+      "id": "sf_005",
+      "group": "Location",
+      "parameter": "Powerhouse area",
+      "value": "Mikwakhola Rural Municipality (previously Khokling VDC)",
+      "unit": "",
       "highlight": false,
       "order": 5
     },
     {
-      "id": "cmwhcvmlo000hyaghj2psu4oz",
-      "group": "Generation",
-      "parameter": "Installed capacity",
-      "value": "50",
-      "unit": "MW",
-      "highlight": true,
+      "id": "sf_006",
+      "group": "Location",
+      "parameter": "Latitude",
+      "value": "27°24′08″N to 27°26′52″N",
+      "unit": "",
+      "highlight": false,
       "order": 6
     },
     {
-      "id": "cmwhcvmlo000iyagh4yoni5go",
-      "group": "Generation",
-      "parameter": "Gross head",
-      "value": "198.78",
-      "unit": "m",
+      "id": "sf_007",
+      "group": "Location",
+      "parameter": "Longitude",
+      "value": "87°36′40″E to 87°37′15″E",
+      "unit": "",
       "highlight": false,
       "order": 7
     },
     {
-      "id": "cmwhcvmlo000jyaghk9b4q2yu",
-      "group": "Transmission",
-      "parameter": "Transmission line voltage",
-      "value": "132",
-      "unit": "kV",
-      "highlight": true,
+      "id": "sf_008",
+      "group": "Location",
+      "parameter": "Nearest town",
+      "value": "Taplejung Bazaar",
+      "unit": "",
+      "highlight": false,
       "order": 8
+    },
+    {
+      "id": "sf_009",
+      "group": "Power and energy",
+      "parameter": "Installed capacity",
+      "value": "50",
+      "unit": "MW",
+      "highlight": true,
+      "order": 9
+    },
+    {
+      "id": "sf_010",
+      "group": "Power and energy",
+      "parameter": "Gross head",
+      "value": "206.60",
+      "unit": "m",
+      "highlight": true,
+      "order": 10
+    },
+    {
+      "id": "sf_011",
+      "group": "Power and energy",
+      "parameter": "Rated net head",
+      "value": "193.25",
+      "unit": "m",
+      "highlight": false,
+      "order": 11
+    },
+    {
+      "id": "sf_012",
+      "group": "Hydrology",
+      "parameter": "Catchment area at intake",
+      "value": "527",
+      "unit": "km²",
+      "highlight": false,
+      "order": 12
+    },
+    {
+      "id": "sf_013",
+      "group": "Hydrology",
+      "parameter": "Average annual rainfall",
+      "value": "2,200",
+      "unit": "mm",
+      "highlight": false,
+      "order": 13
+    },
+    {
+      "id": "sf_014",
+      "group": "Hydrology",
+      "parameter": "Annual mean flow",
+      "value": "45.163",
+      "unit": "m³/s",
+      "highlight": false,
+      "order": 14
+    },
+    {
+      "id": "sf_015",
+      "group": "Hydrology",
+      "parameter": "Maximum average monthly flow",
+      "value": "133",
+      "unit": "m³/s",
+      "highlight": false,
+      "order": 15
+    },
+    {
+      "id": "sf_016",
+      "group": "Hydrology",
+      "parameter": "Minimum monthly flow",
+      "value": "10.7",
+      "unit": "m³/s",
+      "highlight": false,
+      "order": 16
+    },
+    {
+      "id": "sf_017",
+      "group": "Hydrology",
+      "parameter": "Design discharge",
+      "value": "30.48",
+      "unit": "m³/s",
+      "highlight": true,
+      "order": 17
+    },
+    {
+      "id": "sf_018",
+      "group": "Hydrology",
+      "parameter": "Probability of exceedance of design flow",
+      "value": "42.0% (45.0% for 30.43 m³/s)",
+      "unit": "",
+      "highlight": false,
+      "order": 18
+    },
+    {
+      "id": "sf_019",
+      "group": "Hydrology",
+      "parameter": "Compensation flow",
+      "value": "1.07 m³/s (10% of minimum flow)",
+      "unit": "",
+      "highlight": false,
+      "order": 19
+    },
+    {
+      "id": "sf_020",
+      "group": "Hydrology",
+      "parameter": "1-in-100-year design flood at dam",
+      "value": "1,044",
+      "unit": "m³/s",
+      "highlight": false,
+      "order": 20
+    },
+    {
+      "id": "sf_021",
+      "group": "Headworks",
+      "parameter": "Weir type",
+      "value": "Concrete-infilled boulder weir",
+      "unit": "",
+      "highlight": true,
+      "order": 21
+    },
+    {
+      "id": "sf_022",
+      "group": "Headworks",
+      "parameter": "Weir crest length",
+      "value": "30",
+      "unit": "m",
+      "highlight": false,
+      "order": 22
+    },
+    {
+      "id": "sf_023",
+      "group": "Headworks",
+      "parameter": "Weir crest level / full supply level",
+      "value": "EL 976",
+      "unit": "masl",
+      "highlight": false,
+      "order": 23
+    },
+    {
+      "id": "sf_024",
+      "group": "Headworks",
+      "parameter": "Weir height from original bed level",
+      "value": "6",
+      "unit": "m",
+      "highlight": false,
+      "order": 24
+    },
+    {
+      "id": "sf_025",
+      "group": "Headworks",
+      "parameter": "High flood level (100 years)",
+      "value": "EL 982",
+      "unit": "masl",
+      "highlight": false,
+      "order": 25
+    },
+    {
+      "id": "sf_026",
+      "group": "Headworks",
+      "parameter": "Side intake orifices",
+      "value": "2 × 4.0 m (W) × 4.0 m (H)",
+      "unit": "",
+      "highlight": false,
+      "order": 26
+    },
+    {
+      "id": "sf_027",
+      "group": "Headworks",
+      "parameter": "Intake invert level",
+      "value": "EL 972.5",
+      "unit": "masl",
+      "highlight": false,
+      "order": 27
+    },
+    {
+      "id": "sf_028",
+      "group": "Headworks",
+      "parameter": "Intake discharge with flushing (20%)",
+      "value": "39.6",
+      "unit": "m³/s",
+      "highlight": false,
+      "order": 28
+    },
+    {
+      "id": "sf_029",
+      "group": "Headworks",
+      "parameter": "Gravel trap size",
+      "value": "9.42 m × 9.20 m × 10.0 m (L × B × H)",
+      "unit": "",
+      "highlight": false,
+      "order": 29
+    },
+    {
+      "id": "sf_030",
+      "group": "Headworks",
+      "parameter": "Gravel trap flushing",
+      "value": "Box culvert 1.5 m × 1.2 m, 89.05 m long",
+      "unit": "",
+      "highlight": false,
+      "order": 30
+    },
+    {
+      "id": "sf_031",
+      "group": "Headworks",
+      "parameter": "Approach culverts",
+      "value": "3 culverts, 35.0 m long",
+      "unit": "",
+      "highlight": false,
+      "order": 31
+    },
+    {
+      "id": "sf_032",
+      "group": "Headworks",
+      "parameter": "Approach culvert sizes",
+      "value": "2 × 2.75 m × 2.75 m (tandem with Middle Mewa HP), 1 × 3.5 m × 3.5 m (full capacity, stand-alone)",
+      "unit": "",
+      "highlight": false,
+      "order": 32
+    },
+    {
+      "id": "sf_033",
+      "group": "Headworks",
+      "parameter": "Syphon for Mewa HPP tailrace",
+      "value": "145 m surface syphon, 3.5 m × 3.5 m",
+      "unit": "",
+      "highlight": false,
+      "order": 33
+    },
+    {
+      "id": "sf_034",
+      "group": "Settling basins",
+      "parameter": "Type",
+      "value": "Surface",
+      "unit": "",
+      "highlight": false,
+      "order": 34
+    },
+    {
+      "id": "sf_035",
+      "group": "Settling basins",
+      "parameter": "Number of basins",
+      "value": "Three (stand-alone mode), two (tandem operation)",
+      "unit": "",
+      "highlight": true,
+      "order": 35
+    },
+    {
+      "id": "sf_036",
+      "group": "Settling basins",
+      "parameter": "Basin size",
+      "value": "65 m × 8 m × 11.40 m (L × W × H), 2.3 m mean hopper depth",
+      "unit": "",
+      "highlight": false,
+      "order": 36
+    },
+    {
+      "id": "sf_037",
+      "group": "Settling basins",
+      "parameter": "Nominal size of trapped particle",
+      "value": "0.15",
+      "unit": "mm",
+      "highlight": false,
+      "order": 37
+    },
+    {
+      "id": "sf_038",
+      "group": "Settling basins",
+      "parameter": "Trap efficiency",
+      "value": "93%",
+      "unit": "",
+      "highlight": false,
+      "order": 38
+    },
+    {
+      "id": "sf_039",
+      "group": "Settling basins",
+      "parameter": "Flushing",
+      "value": "Gated box culverts, 3 × 1.2 m × 1.6 m (W × H)",
+      "unit": "",
+      "highlight": false,
+      "order": 39
+    },
+    {
+      "id": "sf_040",
+      "group": "Settling basins",
+      "parameter": "Outlet pond",
+      "value": "13.72 m × 18.15 m × 6.10 m (L × W mid × H)",
+      "unit": "",
+      "highlight": false,
+      "order": 40
+    },
+    {
+      "id": "sf_041",
+      "group": "Settling basins",
+      "parameter": "Outlet pond normal water level",
+      "value": "975.60",
+      "unit": "masl",
+      "highlight": false,
+      "order": 41
+    },
+    {
+      "id": "sf_042",
+      "group": "Settling basins",
+      "parameter": "Outlet culvert",
+      "value": "88 m long, 6.25 m × 3 m (H × B)",
+      "unit": "",
+      "highlight": false,
+      "order": 42
+    },
+    {
+      "id": "sf_043",
+      "group": "Settling basins",
+      "parameter": "Headrace pipe inlet pond",
+      "value": "14.50 m × 6.25 m × 16.90 m (L × W × H)",
+      "unit": "",
+      "highlight": false,
+      "order": 43
+    },
+    {
+      "id": "sf_044",
+      "group": "Settling basins",
+      "parameter": "Inlet pond normal water level",
+      "value": "975.40",
+      "unit": "masl",
+      "highlight": false,
+      "order": 44
+    },
+    {
+      "id": "sf_045",
+      "group": "Waterways",
+      "parameter": "Headrace pipe",
+      "value": "247 m long, 3.3 m diameter, 14 mm thick",
+      "unit": "",
+      "highlight": false,
+      "order": 45
+    },
+    {
+      "id": "sf_046",
+      "group": "Waterways",
+      "parameter": "Headrace tunnel length",
+      "value": "4,793",
+      "unit": "m",
+      "highlight": true,
+      "order": 46
+    },
+    {
+      "id": "sf_047",
+      "group": "Waterways",
+      "parameter": "Headrace tunnel section",
+      "value": "Inverted-D, 5 m wide × 5 m high (finished)",
+      "unit": "",
+      "highlight": false,
+      "order": 47
+    },
+    {
+      "id": "sf_048",
+      "group": "Waterways",
+      "parameter": "Tunnel support",
+      "value": "Shotcrete and concrete lining (depending on rock class)",
+      "unit": "",
+      "highlight": false,
+      "order": 48
+    },
+    {
+      "id": "sf_049",
+      "group": "Waterways",
+      "parameter": "Adit",
+      "value": "Inverted-D, 320 m long, 4.6 m × 4.8 m (finished)",
+      "unit": "",
+      "highlight": false,
+      "order": 49
+    },
+    {
+      "id": "sf_050",
+      "group": "Waterways",
+      "parameter": "Adit portal invert level",
+      "value": "932.73",
+      "unit": "masl",
+      "highlight": false,
+      "order": 50
+    },
+    {
+      "id": "sf_051",
+      "group": "Waterways",
+      "parameter": "Surge shaft",
+      "value": "8 m diameter, 63.0 m high",
+      "unit": "",
+      "highlight": false,
+      "order": 51
+    },
+    {
+      "id": "sf_052",
+      "group": "Waterways",
+      "parameter": "Surge levels",
+      "value": "Up-surge 999.44 masl, down-surge 952.97 masl",
+      "unit": "",
+      "highlight": false,
+      "order": 52
+    },
+    {
+      "id": "sf_053",
+      "group": "Waterways",
+      "parameter": "Valve chamber",
+      "value": "10 m × 12 m × 15 m",
+      "unit": "",
+      "highlight": false,
+      "order": 53
+    },
+    {
+      "id": "sf_054",
+      "group": "Waterways",
+      "parameter": "Tunnel outlet level",
+      "value": "938",
+      "unit": "masl",
+      "highlight": false,
+      "order": 54
+    },
+    {
+      "id": "sf_055",
+      "group": "Waterways",
+      "parameter": "Penstock",
+      "value": "Mild steel, 3 m internal diameter",
+      "unit": "",
+      "highlight": false,
+      "order": 55
+    },
+    {
+      "id": "sf_056",
+      "group": "Waterways",
+      "parameter": "Penstock length",
+      "value": "531",
+      "unit": "m",
+      "highlight": true,
+      "order": 56
+    },
+    {
+      "id": "sf_057",
+      "group": "Waterways",
+      "parameter": "Penstock thickness",
+      "value": "12 mm – 36 mm",
+      "unit": "",
+      "highlight": false,
+      "order": 57
+    },
+    {
+      "id": "sf_058",
+      "group": "Powerhouse",
+      "parameter": "Type",
+      "value": "Surface",
+      "unit": "",
+      "highlight": false,
+      "order": 58
+    },
+    {
+      "id": "sf_059",
+      "group": "Powerhouse",
+      "parameter": "Internal dimensions",
+      "value": "47 m (L) × 26 m (W) × 32.45 m (H)",
+      "unit": "",
+      "highlight": true,
+      "order": 59
+    },
+    {
+      "id": "sf_060",
+      "group": "Powerhouse",
+      "parameter": "Turbine axis level",
+      "value": "EL 766.5",
+      "unit": "masl",
+      "highlight": false,
+      "order": 60
+    },
+    {
+      "id": "sf_061",
+      "group": "Powerhouse",
+      "parameter": "Machine floor level",
+      "value": "EL 782.046",
+      "unit": "masl",
+      "highlight": false,
+      "order": 61
+    },
+    {
+      "id": "sf_062",
+      "group": "Powerhouse",
+      "parameter": "Normal tailrace water level",
+      "value": "EL 769.00",
+      "unit": "masl",
+      "highlight": false,
+      "order": 62
+    },
+    {
+      "id": "sf_063",
+      "group": "Powerhouse",
+      "parameter": "Tailrace culvert",
+      "value": "Rectangular, 157.194 m long, 3.5 m × 3.5 m",
+      "unit": "",
+      "highlight": false,
+      "order": 63
+    },
+    {
+      "id": "sf_064",
+      "group": "Powerhouse",
+      "parameter": "Tailrace outlet level",
+      "value": "767.5",
+      "unit": "masl",
+      "highlight": false,
+      "order": 64
+    },
+    {
+      "id": "sf_065",
+      "group": "Turbines and generators",
+      "parameter": "Turbines",
+      "value": "3 × Francis, vertical axis",
+      "unit": "",
+      "highlight": true,
+      "order": 65
+    },
+    {
+      "id": "sf_066",
+      "group": "Turbines and generators",
+      "parameter": "Unit discharge",
+      "value": "10",
+      "unit": "m³/s",
+      "highlight": false,
+      "order": 66
+    },
+    {
+      "id": "sf_067",
+      "group": "Turbines and generators",
+      "parameter": "Turbine rated speed",
+      "value": "600",
+      "unit": "rpm",
+      "highlight": false,
+      "order": 67
+    },
+    {
+      "id": "sf_068",
+      "group": "Turbines and generators",
+      "parameter": "Turbine rated efficiency",
+      "value": "92% at 100% discharge",
+      "unit": "",
+      "highlight": false,
+      "order": 68
+    },
+    {
+      "id": "sf_069",
+      "group": "Turbines and generators",
+      "parameter": "Rated capacity per unit",
+      "value": "17,200 kW + 10% continuous overload",
+      "unit": "",
+      "highlight": false,
+      "order": 69
+    },
+    {
+      "id": "sf_070",
+      "group": "Turbines and generators",
+      "parameter": "Generators",
+      "value": "3 × synchronous, 3-phase, brushless excitation",
+      "unit": "",
+      "highlight": true,
+      "order": 70
+    },
+    {
+      "id": "sf_071",
+      "group": "Turbines and generators",
+      "parameter": "Generator rated output",
+      "value": "19,600 kVA + 10% continuous overload",
+      "unit": "",
+      "highlight": false,
+      "order": 71
+    },
+    {
+      "id": "sf_072",
+      "group": "Turbines and generators",
+      "parameter": "Generator speed, frequency and voltage",
+      "value": "600 rpm, 50 Hz, 11 kV",
+      "unit": "",
+      "highlight": false,
+      "order": 72
+    },
+    {
+      "id": "sf_073",
+      "group": "Turbines and generators",
+      "parameter": "Generation efficiency",
+      "value": "96.5% at 100% capacity, 0.85 pf",
+      "unit": "",
+      "highlight": false,
+      "order": 73
+    },
+    {
+      "id": "sf_074",
+      "group": "Turbines and generators",
+      "parameter": "Transformers",
+      "value": "6 single-phase units in 2 banks + 1 spare",
+      "unit": "",
+      "highlight": false,
+      "order": 74
+    },
+    {
+      "id": "sf_075",
+      "group": "Turbines and generators",
+      "parameter": "Transformer type",
+      "value": "Step-up, 11 kV / 132 kV, 11 MVA each, ONAN",
+      "unit": "",
+      "highlight": false,
+      "order": 75
+    },
+    {
+      "id": "sf_076",
+      "group": "Turbines and generators",
+      "parameter": "Transformer efficiency",
+      "value": "99.50%",
+      "unit": "",
+      "highlight": false,
+      "order": 76
+    },
+    {
+      "id": "sf_077",
+      "group": "Transmission",
+      "parameter": "Transmission voltage",
+      "value": "132 kV, single circuit",
+      "unit": "",
+      "highlight": true,
+      "order": 77
+    },
+    {
+      "id": "sf_078",
+      "group": "Transmission",
+      "parameter": "Length",
+      "value": "About 8",
+      "unit": "km",
+      "highlight": false,
+      "order": 78
+    },
+    {
+      "id": "sf_079",
+      "group": "Transmission",
+      "parameter": "Connection point",
+      "value": "NEA Dhungesanghu Substation",
+      "unit": "",
+      "highlight": true,
+      "order": 79
+    },
+    {
+      "id": "sf_080",
+      "group": "Contracts",
+      "parameter": "Employer",
+      "value": "United Mewa Khola Hydropower Pvt. Ltd.",
+      "unit": "",
+      "highlight": false,
+      "order": 80
+    },
+    {
+      "id": "sf_081",
+      "group": "Contracts",
+      "parameter": "Engineer",
+      "value": "Underground Space Engineering Pvt. Ltd.",
+      "unit": "",
+      "highlight": false,
+      "order": 81
+    },
+    {
+      "id": "sf_082",
+      "group": "Contracts",
+      "parameter": "Lot 1: headrace tunnel and surge shaft",
+      "value": "South Asian Infrastructure Pvt. Ltd. (900 days, 7 Apr 2021 to 6 Sep 2023)",
+      "unit": "",
+      "highlight": false,
+      "order": 82
+    },
+    {
+      "id": "sf_083",
+      "group": "Contracts",
+      "parameter": "Lot 2: headworks",
+      "value": "Ramechhap Sherpa Construction Pvt. Ltd. (720 days, 24 Feb 2022 to 14 Feb 2024)",
+      "unit": "",
+      "highlight": false,
+      "order": 83
+    },
+    {
+      "id": "sf_084",
+      "group": "Contracts",
+      "parameter": "Lot 3: penstock and powerhouse",
+      "value": "Himalayan Construction (660 days, 24 Feb 2022 to 16 Dec 2023)",
+      "unit": "",
+      "highlight": false,
+      "order": 84
+    },
+    {
+      "id": "sf_085",
+      "group": "Contracts",
+      "parameter": "Lot 4: electromechanical works",
+      "value": "Troyer SpA, Italy & Troyer Hydro Pvt. Ltd., India (607 days, 4 Aug 2022 to 6 May 2024)",
+      "unit": "",
+      "highlight": false,
+      "order": 85
+    },
+    {
+      "id": "sf_086",
+      "group": "Contracts",
+      "parameter": "Lot 5: hydromechanical works",
+      "value": "Dawn Hydromechanical Works Pvt. Ltd. (447 days, 12 Jan 2023 to 2 Apr 2024)",
+      "unit": "",
+      "highlight": false,
+      "order": 86
+    },
+    {
+      "id": "sf_087",
+      "group": "Contracts",
+      "parameter": "Lot 6: transmission line",
+      "value": "Pabitra Engineering Concern Pvt. Ltd. (390 days, 23 Feb 2023 to 29 Mar 2024)",
+      "unit": "",
+      "highlight": false,
+      "order": 87
     }
   ],
   "milestones": [
@@ -499,7 +1262,7 @@
       "slug": "welcome-to-the-new-umkhl-website",
       "excerpt": "Our redesigned website brings together project information, news, notices and documents about the Mewa Khola Hydroelectric Project.",
       "content": "We're pleased to launch the new UMKHL website.\n\nHere you'll find an overview of the **50 MW Mewa Khola Hydroelectric Project**, its salient features, photos from the project site, and the latest news and notices.\n\nFor enquiries, please use our [contact page](/contact).",
-      "coverUrl": "/images/river.jpg",
+      "coverUrl": "/images/headworks-valley.jpg",
       "status": "PUBLISHED",
       "publishedAt": "2026-11-15T04:50:00.881Z",
       "seoTitle": null,
@@ -516,7 +1279,7 @@
       "slug": "headrace-tunnel-excavation-crosses-4-km-milestone",
       "excerpt": "UMKHL engineering team reports breakthrough progress through high-strength metamorphic rock formations with zero reportable safety lost-time incidents.",
       "content": "UMKHL engineering team reports breakthrough progress through high-strength metamorphic rock formations with zero reportable safety lost-time incidents.",
-      "coverUrl": null,
+      "coverUrl": "/images/tunnel-inspection.jpg",
       "status": "PUBLISHED",
       "publishedAt": "2024-08-25T04:15:00.000Z",
       "seoTitle": null,
@@ -565,70 +1328,110 @@
   "albums": [
     {
       "id": "cmwhcvmlv000uyaghnzeikoj7",
-      "title": "Construction site",
+      "title": "Project site",
       "slug": "construction-site",
-      "description": "Headworks, tunnel and powerhouse construction on the Mewa Khola.",
-      "coverUrl": "/images/site3.jpg",
+      "description": "Headworks, settling basins, headrace tunnel, powerhouse and switchyard of the Mewa Khola Hydroelectric Project.",
+      "coverUrl": "/images/headworks-valley.jpg",
       "dateLabel": "",
       "order": 0,
       "published": true,
       "createdAt": "2026-11-15T04:50:00.883Z",
       "media": [
         {
-          "id": "cmwhcvmlv000vyaghebnswra4",
+          "id": "media_site_00",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/site3.jpg",
-          "caption": "Desander and headworks beside the Mewa Khola",
+          "url": "/images/headworks-valley.jpg",
+          "caption": "Headworks, weir and settling basins in the Mewa Khola valley",
           "order": 0
         },
         {
-          "id": "cmwhcvmlv000wyagh8eul6af5",
+          "id": "media_site_01",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/tunnel.jpg",
-          "caption": "Inside the headrace tunnel",
+          "url": "/images/headworks-aerial.jpg",
+          "caption": "Weir, intake and settling basins from above",
           "order": 1
         },
         {
-          "id": "cmwhcvmlv000xyaghfknmu3ni",
+          "id": "media_site_02",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/site4.jpg",
-          "caption": "Headworks structure under construction",
+          "url": "/images/settling-basin.jpg",
+          "caption": "The three surface settling basins",
           "order": 2
         },
         {
-          "id": "cmwhcvmlv000yyaghsv71bts2",
+          "id": "media_site_03",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/river.jpg",
-          "caption": "The Mewa Khola at the headworks",
+          "url": "/images/tunnel-inspection.jpg",
+          "caption": "Engineers inspecting the headrace tunnel",
           "order": 3
         },
         {
-          "id": "cmwhcvmlv000zyagh94fut5fl",
+          "id": "media_site_04",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/site1.jpg",
-          "caption": "Powerhouse area works",
+          "url": "/images/tunnel-lined.jpg",
+          "caption": "Concrete-lined section of the headrace tunnel",
           "order": 4
         },
         {
-          "id": "cmwhcvmlv0010yagh6uxzyyna",
+          "id": "media_site_05",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/site2.jpg",
-          "caption": "Reinforcement and formwork",
+          "url": "/images/tunnel-shotcrete.jpg",
+          "caption": "Shotcrete-supported section of the headrace tunnel",
           "order": 5
         },
         {
-          "id": "cmwhcvmlv0011yaghm93djrbx",
+          "id": "media_site_06",
           "albumId": "cmwhcvmlv000uyaghnzeikoj7",
           "type": "IMAGE",
-          "url": "/images/mountains.jpg",
-          "caption": "Forested hills above the project site",
+          "url": "/images/powerhouse-penstock.jpg",
+          "caption": "The penstock running down to the powerhouse",
           "order": 6
+        },
+        {
+          "id": "media_site_07",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/powerhouse-generators.jpg",
+          "caption": "The three generating units inside the powerhouse",
+          "order": 7
+        },
+        {
+          "id": "media_site_08",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/tailrace-outlet.jpg",
+          "caption": "Tailrace outlet returning water to the Mewa Khola",
+          "order": 8
+        },
+        {
+          "id": "media_site_09",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/switchyard-transformers.jpg",
+          "caption": "Step-up transformers and the 132 kV switchyard",
+          "order": 9
+        },
+        {
+          "id": "media_site_10",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/switchyard-construction.jpg",
+          "caption": "The 132 kV switchyard under construction",
+          "order": 10
+        },
+        {
+          "id": "media_site_11",
+          "albumId": "cmwhcvmlv000uyaghnzeikoj7",
+          "type": "IMAGE",
+          "url": "/images/switchyard-dusk.jpg",
+          "caption": "The switchyard lit at dusk",
+          "order": 11
         }
       ]
     }

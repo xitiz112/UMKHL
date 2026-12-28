@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 
 /** Project site photos shown as a 2-column, 3-row mosaic (Company Profile). */
 export const SITE_MOSAIC = [
-  { src: "/images/site4.jpg", caption: "Headworks Weir Basin", alt: "Headworks weir structure under construction", cls: "row-span-2" },
-  { src: "/images/site1.jpg", caption: "Powerhouse Substructure", alt: "Powerhouse substructure works", cls: "" },
-  { src: "/images/site3.jpg", caption: "Desander Chamber", alt: "Desander chambers beside the river", cls: "" },
-  { src: "/images/wall.jpg", caption: "River Diversion Wall", alt: "Concrete diversion wall along the Mewa Khola", cls: "row-span-2" },
+  { src: "/images/headworks-valley.jpg", caption: "Headworks", alt: "The weir, intake and settling basins in the Mewa Khola valley", cls: "row-span-2" },
+  { src: "/images/powerhouse-generators.jpg", caption: "Generating units", alt: "The three generating units inside the powerhouse", cls: "" },
+  { src: "/images/switchyard-transformers.jpg", caption: "132 kV switchyard", alt: "Step-up transformers and the switchyard beside the powerhouse", cls: "" },
+  { src: "/images/tunnel-lined.jpg", caption: "Headrace tunnel", alt: "Concrete-lined section of the headrace tunnel", cls: "row-span-2" },
 ];
 
 export function ImageMosaic({ className }: { className?: string }) {

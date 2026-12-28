@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: s.siteName,
       title: s.seoTitle,
       description: s.seoDescription,
-      images: [{ url: "/images/river.jpg", width: 2880, height: 440 }],
+      images: [{ url: "/images/headworks-valley.jpg", width: 1600, height: 1200 }],
     },
     twitter: { card: "summary_large_image", title: s.seoTitle, description: s.seoDescription },
   };

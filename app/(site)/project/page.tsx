@@ -101,7 +101,7 @@ export default async function ProjectPage() {
       </section>
 
       <div className={css.panorama}>
-        <Image src="/images/river.jpg" alt="The Mewa Khola at the headworks" fill sizes="100vw" className="object-cover" />
+        <Image src="/images/powerhouse-penstock.jpg" alt="The penstock running down the hillside to the powerhouse beside the Mewa Khola" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 60%" }} />
       </div>
     </>
   );

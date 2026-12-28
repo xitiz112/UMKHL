@@ -15,7 +15,7 @@ const prisma = new PrismaClient();
 const DEMO = { startsWith: "demo_" };
 const day = 86_400_000;
 const ago = (days: number) => new Date(Date.now() - days * day);
-const IMAGES = ["/images/site1.jpg", "/images/site2.jpg", "/images/site3.jpg", "/images/site4.jpg", "/images/tunnel.jpg", "/images/wall.jpg", "/images/river.jpg", "/images/mountains.jpg"];
+const IMAGES = ["/images/powerhouse-penstock.jpg", "/images/switchyard-construction.jpg", "/images/settling-basin.jpg", "/images/headworks-aerial.jpg", "/images/tunnel-inspection.jpg", "/images/tailrace-outlet.jpg", "/images/headworks-valley.jpg", "/images/switchyard-dusk.jpg"];
 const pick = <T,>(list: T[], i: number) => list[i % list.length];
 
 async function clean() {
@@ -153,20 +153,20 @@ async function seed() {
   /* ── Gallery ── */
   await prisma.album.createMany({
     data: [
-      { id: "demo_album_1", title: "Headrace Tunnel Progress", slug: "demo-headrace-tunnel-progress", description: "Excavation and support works inside the headrace tunnel and adits.", coverUrl: "/images/tunnel.jpg", dateLabel: "2025", order: 100, published: true },
+      { id: "demo_album_1", title: "Headrace Tunnel Progress", slug: "demo-headrace-tunnel-progress", description: "Excavation and support works inside the headrace tunnel and adits.", coverUrl: "/images/tunnel-inspection.jpg", dateLabel: "2025", order: 100, published: true },
       { id: "demo_album_2", title: "Community Programmes", slug: "demo-community-programmes", description: "Health camps, scholarships and plantation drives with local communities. Includes a video.", coverUrl: null, dateLabel: "2024–2025", order: 101, published: true },
       { id: "demo_album_3", title: "Empty Album", slug: "demo-empty-album", description: "An album with no items, to test empty states.", coverUrl: null, dateLabel: "", order: 102, published: true },
       { id: "demo_album_4", title: "Unpublished Album", slug: "demo-unpublished-album", description: "Hidden from the website, to test the published toggle.", coverUrl: null, dateLabel: "", order: 103, published: false },
     ],
   });
   const media: Prisma.MediaCreateManyInput[] = [
-    ...["/images/tunnel.jpg", "/images/wall.jpg", "/images/site2.jpg", "/images/site4.jpg", "/images/site1.jpg"].map((url, i) => ({
+    ...["/images/tunnel-inspection.jpg", "/images/tailrace-outlet.jpg", "/images/switchyard-construction.jpg", "/images/headworks-aerial.jpg", "/images/powerhouse-penstock.jpg"].map((url, i) => ({
       id: `demo_media_1_${i + 1}`, albumId: "demo_album_1", type: "IMAGE" as const, url, caption: i % 2 ? null : `Tunnel works, section ${i + 1}`, order: i,
     })),
-    { id: "demo_media_2_1", albumId: "demo_album_2", type: "IMAGE", url: "/images/mountains.jpg", caption: "Plantation drive above Meringden", order: 0 },
+    { id: "demo_media_2_1", albumId: "demo_album_2", type: "IMAGE", url: "/images/switchyard-dusk.jpg", caption: "Plantation drive above Meringden", order: 0 },
     { id: "demo_media_2_2", albumId: "demo_album_2", type: "VIDEO", url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", caption: "Sample video (demo)", order: 1 },
-    { id: "demo_media_2_3", albumId: "demo_album_2", type: "IMAGE", url: "/images/river.jpg", caption: null, order: 2 },
-    { id: "demo_media_4_1", albumId: "demo_album_4", type: "IMAGE", url: "/images/site3.jpg", caption: null, order: 0 },
+    { id: "demo_media_2_3", albumId: "demo_album_2", type: "IMAGE", url: "/images/headworks-valley.jpg", caption: null, order: 2 },
+    { id: "demo_media_4_1", albumId: "demo_album_4", type: "IMAGE", url: "/images/settling-basin.jpg", caption: null, order: 0 },
   ];
   await prisma.media.createMany({ data: media });
 

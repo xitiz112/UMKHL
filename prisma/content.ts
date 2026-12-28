@@ -2,21 +2,21 @@
  * Figures, partner names, milestones and news items come from that design and should be
  * verified by UMKHL before launch. Everything here is editable in the admin panel. */
 
-export const ABOUT_V2 = `**United Mewa Khola Hydropower Limited (UMKHL)** is developing the **50 MW Mewa Khola Hydroelectric Project (MeKHP)**, a run-of-river scheme engineered using a design discharge of 33.0 m³/sec and gross head of 198.78 m.
+export const ABOUT_V2 = `**United Mewa Khola Hydropower Limited (UMKHL)** is developing the **50 MW Mewa Khola Hydroelectric Project (MeKHP)**, a run-of-river scheme engineered using a design discharge of 30.48 m³/s and a gross head of 206.60 m.
 
 The project is geographically situated in the rugged Taplejung district of Koshi Province (formerly Mechi zone, Eastern Development Region) of Nepal. This strategic mountain district borders the Tibet Autonomous Region of China to the north, India's Sikkim state to the east, Sankhuwasabha in the west, and Panchthar and Tehrathum districts in the south.`;
 
 export const HOME_STATS = [
   { label: "Annual Energy", value: "285.4", unit: "GWh", icon: "zap", description: "Contracted annual generation injected into the Nepal Electricity Authority Integrated Grid." },
-  { label: "Headrace Tunnel", value: "4,820", unit: "m", icon: "route", description: "Modified horseshoe low-pressure rock tunnel driven through high-strength gneiss strata." },
-  { label: "Turbine Type", value: "2 × Pelton", unit: "", icon: "sliders", description: "Vertical axis 6-nozzle high-efficiency impulse runners manufactured to withstand sand abrasion." },
-  { label: "Transmission", value: "18.5", unit: "km", icon: "plug", description: "Double-circuit 132 kV transmission corridor linking the powerhouse to Dhungesanghu Hub." },
+  { label: "Headrace Tunnel", value: "4,793", unit: "m", icon: "route", description: "Inverted-D tunnel, 5 m wide and 5 m high, supported with shotcrete and concrete lining according to rock class." },
+  { label: "Turbine Type", value: "3 × Francis", unit: "", icon: "sliders", description: "Vertical-axis Francis turbines running at 600 rpm, each rated 17.2 MW on 10 m³/s of water." },
+  { label: "Transmission", value: "8", unit: "km", icon: "plug", description: "About 8 km of single-circuit 132 kV line from the powerhouse switchyard to NEA's Dhungesanghu substation." },
 ];
 
 export const KEY_FEATURES = [
-  { title: "50.0 MW Output", icon: "zap", description: "Twin 25 MW vertical Pelton turbines operating under 198.8 m gross head." },
-  { title: "132 kV Intertie", icon: "cable", description: "18.5 km double-circuit transmission direct to Dhungesanghu Substation." },
-  { title: "Run-of-River (RoR)", icon: "droplets", description: "Eco-conscious diversion preserving aquatic lifecycle and riverbed ecology." },
+  { title: "50 MW from three units", icon: "zap", description: "Three vertical-axis Francis turbines of 17.2 MW each, working under a 206.6 m gross head (193.25 m net)." },
+  { title: "132 kV to the grid", icon: "cable", description: "About 8 km of single-circuit 132 kV line to NEA's Dhungesanghu substation." },
+  { title: "Run-of-river", icon: "droplets", description: "A 6 m weir diverts up to 30.48 m³/s. At least 1.07 m³/s always stays in the river as compensation flow." },
 ];
 
 export const MILESTONES = [
@@ -34,9 +34,13 @@ export const PARTNERS = [
   { type: "BANK", name: "Sanima Bank", shortName: "", role: "Consortium Member", description: "", tag: "" },
   { type: "BANK", name: "Himalayan Bank", shortName: "", role: "Consortium Member", description: "", tag: "" },
   { type: "BANK", name: "Machhapuchchhre Bank", shortName: "", role: "Consortium Member", description: "", tag: "" },
-  { type: "CONTRACTOR", name: "Tundi Construction Ltd.", shortName: "TRC", role: "", description: "Lead Main Civil Works Contractor • Headrace Tunnel & Powerhouse Cavern", tag: "Civil Contract: Active" },
-  { type: "CONTRACTOR", name: "South Asian Infrastructure", shortName: "SAI", role: "", description: "Hydro-Mechanical & Penstock Piping Erection Specialists", tag: "HM Contract: Active" },
-  { type: "CONTRACTOR", name: "TSC Power Systems", shortName: "TSC", role: "", description: "Electro-Mechanical Equipment & 132 kV Switchyard Integration", tag: "EM Contract: Active" },
+  { type: "CONTRACTOR", name: "South Asian Infrastructure Pvt. Ltd.", shortName: "SAI", role: "", description: "Lot 1 • Headrace tunnel and surge shaft", tag: "Civil works, 900 days from April 2021" },
+  { type: "CONTRACTOR", name: "Ramechhap Sherpa Construction Pvt. Ltd.", shortName: "RSC", role: "", description: "Lot 2 • Headworks", tag: "Civil works, 720 days from February 2022" },
+  { type: "CONTRACTOR", name: "Himalayan Construction", shortName: "HC", role: "", description: "Lot 3 • Penstock and powerhouse", tag: "Civil works, 660 days from February 2022" },
+  { type: "CONTRACTOR", name: "Troyer SpA, Italy & Troyer Hydro Pvt. Ltd., India", shortName: "Troyer", role: "", description: "Lot 4 • Electromechanical works", tag: "607 days from August 2022" },
+  { type: "CONTRACTOR", name: "Dawn Hydromechanical Works Pvt. Ltd.", shortName: "Dawn", role: "", description: "Lot 5 • Hydromechanical works", tag: "447 days from January 2023" },
+  { type: "CONTRACTOR", name: "Pabitra Engineering Concern Pvt. Ltd.", shortName: "PEC", role: "", description: "Lot 6 • Transmission line", tag: "390 days from February 2023" },
+  { type: "CONTRACTOR", name: "Underground Space Engineering Pvt. Ltd.", shortName: "USE", role: "", description: "The Engineer • Construction and management supervision consultant for all six lots", tag: "" },
 ] as const;
 
 export const NEWS_CATEGORIES = [

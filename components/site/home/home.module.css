@@ -85,22 +85,25 @@
 .centre small { margin-top: 0.5rem; }
 
 /* ── Tunnel roadmap ── */
-.tunnel { background: var(--lamp); padding-block: 5.5rem 5rem; }
+.tunnel { background: var(--gurans); color: #fff; padding-block: 5.5rem 5rem; }
+.tunnel h2, .tunnel h3 { color: #fff; }
 .rock { position: relative; margin-top: 3rem; height: 168px; background: var(--rock) repeating-linear-gradient(168deg, transparent 0 26px, rgb(255 255 255 / 0.08) 26px 27.5px); }
-.excavated { position: absolute; left: 0; top: 24px; bottom: 24px; border-radius: 0 60px 60px 0; background: #fff3d6; }
+.excavated { position: absolute; left: 0; top: 24px; bottom: 24px; border-radius: 0 60px 60px 0; background: #fde4e9; }
 .tabs { position: relative; display: grid; height: 100%; }
 .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 0 0.5rem; color: var(--rock); cursor: pointer; }
 .tabAhead { color: #fff; }
-.lamp { width: 20px; height: 20px; border-radius: 50%; border: 3px solid currentColor; transition: transform 0.25s, background-color 0.25s; }
+/* Dots: yellow where the bore has reached (progress so far), hollow in the rock ahead. */
+.lamp { width: 20px; height: 20px; border-radius: 50%; border: 3px solid currentColor; background: var(--lamp); transition: transform 0.25s, background-color 0.25s; }
+.tabAhead .lamp { background: transparent; }
 .tab:hover .lamp { transform: scale(1.2); }
-.tab[aria-selected="true"] .lamp { background: var(--gurans); transform: scale(1.5); }
+.tab[aria-selected="true"] .lamp { background: var(--lamp); transform: scale(1.5); }
 .tab:focus-visible { outline-offset: -8px; }
 .tabName { display: none; font-weight: 600; line-height: 1.15; text-align: center; }
 .milestone { margin-top: 2.25rem; display: grid; gap: 1.5rem; align-items: start; }
 .milestoneBody { display: grid; gap: 1.25rem 3rem; }
 .milestoneMeta { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
 .status { border-radius: 6px; padding: 0.3rem 0.6rem 0.2rem; background: var(--rock); color: #fff; line-height: 1.2; }
-.status[data-status="IN_PROGRESS"] { background: var(--gurans); }
+.status[data-status="IN_PROGRESS"] { background: var(--lamp); color: var(--rock); }
 .status[data-status="UPCOMING"] { background: #fff; color: var(--rock); }
 .milestoneTitle { margin-top: 0.8rem; font-size: clamp(1.8rem, 3.2vw, 2.75rem); font-weight: 700; font-stretch: 112%; line-height: 1; }
 .milestoneText { max-width: 50ch; font-size: 1.1875rem; line-height: 1.45; }

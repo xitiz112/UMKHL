@@ -36,47 +36,47 @@ export default async function HomePage() {
 
   const scheme = {
     capacity: number("Installed capacity", 50),
-    discharge: number("Design discharge", 33),
-    head: figure("Gross head") ?? "198.78 m",
-    tunnel: figure("Headrace Tunnel") ?? "4,820 m",
+    discharge: number("Design discharge", 30.48),
+    head: figure("Gross head") ?? "206.60 m",
+    tunnel: figure("Headrace Tunnel") ?? "4,793 m",
     line: figure("Transmission line") ?? "132 kV",
   };
 
   const stations: Station[] = [
     {
       name: "Headworks",
-      image: "/images/site4.jpg",
-      alt: "Headworks structure under construction",
+      image: "/images/headworks-aerial.jpg",
+      alt: "The weir, intake and settling basins on the Mewa Khola seen from above",
       figure: figure("Design discharge"),
-      text: "A weir on the Mewa Khola turns part of the river into the intake. There is no large reservoir: the plant runs on the river's own flow.",
+      text: "A 30 m concrete-infilled boulder weir turns part of the river into two side intakes. There is no large reservoir: the plant runs on the river's own flow, and at least 1.07 m³/s always stays in the river.",
     },
     {
-      name: "Desander",
-      image: "/images/site3.jpg",
-      alt: "Concrete desander chambers beside the river",
-      text: "The water slows down in long concrete chambers, so sand and silt settle out before they can wear the turbines.",
+      name: "Settling basins",
+      image: "/images/settling-basin.jpg",
+      alt: "Three long concrete settling basins full of water beside the river",
+      figure: "3 × 65 m",
+      text: "In three surface basins, each 65 m long, the water slows down so 93% of particles down to 0.15 mm settle out before they can wear the turbines.",
     },
     {
       name: "Headrace tunnel",
-      image: "/images/tunnel.jpg",
-      alt: "Engineers in helmets at the headrace tunnel face",
+      image: "/images/tunnel-inspection.jpg",
+      alt: "Engineers walking through the water-filled headrace tunnel",
       figure: figure("Headrace Tunnel"),
       text: stat("Headrace Tunnel")?.description || "The tunnel carries the water through the mountain.",
     },
     {
       name: "Powerhouse",
-      image: "/images/site1.jpg",
-      alt: "Powerhouse foundations seen from above",
+      image: "/images/powerhouse-generators.jpg",
+      alt: "The three generating units inside the powerhouse",
       figure: figure("Turbine Type"),
-      text: stat("Turbine Type")?.description || "Falling water spins the turbines.",
+      text: "A 531 m steel penstock drops the water 206.6 m to the surface powerhouse, where three vertical-axis Francis turbines of 17.2 MW each turn the generators.",
     },
     {
       name: "Grid",
-      image: "/images/mountains.jpg",
-      focus: "12% 50%",
-      alt: "Forested hills above the project site",
-      figure: figure("Annual Energy"),
-      text: stat("Annual Energy")?.description || "The transmission line carries the power to the national grid.",
+      image: "/images/switchyard-transformers.jpg",
+      alt: "Step-up transformers and the 132 kV switchyard beside the powerhouse",
+      figure: figure("Transmission line"),
+      text: "Transformers step the power up from 11 kV to 132 kV, and about 8 km of single-circuit line carries it to NEA's Dhungesanghu substation.",
     },
   ];
 
@@ -205,7 +205,7 @@ export default async function HomePage() {
             <div className={css.newsGrid}>
               <article className={cn(css.story, css.leadStory)}>
                 <div className={css.leadPhoto}>
-                  <Image src={lead.coverUrl || "/images/river.jpg"} alt="" fill sizes="(min-width: 1024px) 1600px, 300vw" className="object-cover" />
+                  <Image src={lead.coverUrl || "/images/headworks-valley.jpg"} alt="" fill sizes="(min-width: 1024px) 1600px, 300vw" className="object-cover" />
                 </div>
                 <time dateTime={lead.publishedAt?.toISOString()}>{formatDate(lead.publishedAt)}</time>
                 <h3><Link href={`/news/${lead.slug}`}>{lead.title}</Link></h3>
