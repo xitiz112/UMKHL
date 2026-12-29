@@ -116,7 +116,15 @@
 /* ── Partners ── */
 .partners { background: #fff; padding-block: 5.5rem; }
 .partnerGrid { display: grid; gap: 4rem; }
-.builders { margin-top: 2rem; }
+.builders { margin-top: 2rem; max-height: 460px; overflow-y: auto; overscroll-behavior: contain; padding-right: 1.25rem; }
+/* WebKit/Blink: a styled scrollbar stays visible even where the OS hides scrollbars. Firefox uses the standard properties. */
+@supports not selector(::-webkit-scrollbar) {
+  .builders { scrollbar-width: thin; scrollbar-color: var(--river) var(--mist); }
+}
+.builders:focus-visible { outline: 2px solid var(--river); outline-offset: 4px; }
+.builders::-webkit-scrollbar { width: 8px; }
+.builders::-webkit-scrollbar-track { background: var(--mist); border-radius: 4px; }
+.builders::-webkit-scrollbar-thumb { background: var(--river); border-radius: 4px; }
 .builders li { padding-block: 1.4rem; border-top: 2px solid var(--mist-deep); }
 .builders h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 700; font-stretch: 112%; line-height: 1.05; }
 .builders p { margin-top: 0.45rem; max-width: 52ch; }

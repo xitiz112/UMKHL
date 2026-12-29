@@ -164,9 +164,9 @@ export default async function HomePage() {
           <div className={cn("container-x", css.partnerGrid)}>
             {contractors.length > 0 && (
               <div>
-                <h2 className={css.h2}>Who builds it</h2>
+                <h2 className={css.h2}>Our contracting partners</h2>
                 <p className={css.lead}>{s.contractingIntro}</p>
-                <ul className={css.builders}>
+                <ul className={css.builders} tabIndex={0} aria-label="Contracting partners">
                   {contractors.map((c) => (
                     <li key={c.id}>
                       {c.logoUrl && <Image src={c.logoUrl} alt="" width={140} height={48} className="mb-3 h-12 w-auto object-contain" />}
@@ -180,7 +180,7 @@ export default async function HomePage() {
             )}
             {banks.length > 0 && (
               <div>
-                <h2 className={css.h2}>Who funds it</h2>
+                <h2 className={css.h2}>Our banking partners</h2>
                 <p className={css.lead}>{s.bankingIntro}</p>
                 <ul className={css.banks}>
                   {banks.map((b) => (

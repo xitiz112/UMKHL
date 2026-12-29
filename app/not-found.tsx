@@ -7,7 +7,7 @@ export default function RootNotFound() {
   return (
     <div className={`site ${anek.variable}`}>
       <main>
-        <PageHero title="This page has run dry" description="The page you are looking for doesn’t exist or has been moved." />
+        <PageHero crumbs={[{ label: "Page not found" }]} title="This page has run dry" description="The page you are looking for doesn’t exist or has been moved." />
         <div className="container-x py-16">
           <Link href="/" className={home.button}>Go to the home page</Link>
         </div>

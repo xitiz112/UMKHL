@@ -59,6 +59,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
           crumbs={[
             { label: "News", href: "/news" },
             ...(post.category && post.category.slug !== "news" ? [{ label: post.category.name, href: `/news?category=${post.category.slug}` }] : []),
+            { label: post.title },
           ]}
         />
 

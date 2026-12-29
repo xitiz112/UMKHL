@@ -44,18 +44,27 @@ export function PageHero({
   scene?: Scene;
   long?: boolean;
 }) {
-  // The current page is the title itself, so only parent pages are listed above it.
-  const parents = [{ label: "Home", href: "/" }, ...crumbs.filter((c) => c.href)];
+  // Full trail from Home to this page. The last item is the current page: plain text, marked aria-current.
+  const trail = [{ label: "Home", href: "/" }, ...crumbs];
   return (
     <header className={css.hero}>
       <div className={cn("container-x", css.heroInner)}>
-        <nav aria-label="Breadcrumb" className={css.crumbs}>
-          {parents.map((c, i) => (
-            <span key={c.href} className="flex items-center gap-2.5">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              <Link href={c.href!}>{c.label}</Link>
-            </span>
-          ))}
+        <nav aria-label="Breadcrumb">
+          <ol className={css.crumbs}>
+            {trail.map((c, i) => {
+              const current = i === trail.length - 1;
+              return (
+                <li key={`${i}-${c.label}`}>
+                  {i > 0 && <span aria-hidden="true">/</span>}
+                  {current || !c.href ? (
+                    <span aria-current={current ? "page" : undefined} className={css.crumbCurrent}>{c.label}</span>
+                  ) : (
+                    <Link href={c.href}>{c.label}</Link>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </nav>
         <h1 className={cn(css.title, long && css.titleLong)}>{title}</h1>
         {description && <p className={css.heroText}>{description}</p>}
