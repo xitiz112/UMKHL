@@ -10,7 +10,7 @@
 /* ── Hero ── */
 .hero { position: relative; overflow: hidden; background: var(--mist); padding-top: 104px; }
 .heroTop { position: relative; z-index: 1; display: grid; gap: 2rem; }
-.title { max-width: 13ch; font-size: clamp(2.7rem, 6.3vw, 6rem); font-weight: 800; font-stretch: 125%; line-height: 0.94; letter-spacing: -0.045em; }
+.title { max-width: 13ch; font-size: clamp(2.35rem, 5.4vw, 5.1rem); font-weight: 800; font-stretch: 125%; line-height: 0.94; letter-spacing: -0.045em; }
 .heroText { margin-top: 1.4rem; max-width: 54ch; font-size: 1.0625rem; line-height: 1.5; }
 .heroActions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
 
@@ -173,9 +173,11 @@
   .stationOpen .stationPhoto::after { opacity: 0; }
   .stationHead { position: absolute; inset: 0; z-index: 1; }
   .stationHead button { height: 100%; display: flex; align-items: flex-end; font-size: 1.25rem; }
-  .stationOpen .stationHead { left: auto; bottom: auto; width: 320px; }
+  /* The open card's title and text stack in a 320px panel on the right, the text straight under the title. */
+  .stationOpen { display: flex; flex-direction: column; align-items: flex-end; }
+  .stationOpen .stationHead { position: relative; inset: auto; width: 320px; }
   .stationOpen .stationHead button { height: auto; padding: 1.75rem 1.75rem 0; font-size: 1.75rem; font-weight: 700; cursor: default; }
-  .stationBody { position: absolute; right: 0; bottom: 0; width: 320px; padding: 1.75rem; }
+  .stationBody { position: relative; width: 320px; padding: 0.9rem 1.75rem 1.75rem; }
   .stationOpen .stationBody { animation: appear 0.35s 0.3s backwards; }
 }
 

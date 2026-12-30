@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Eye, Target } from "lucide-react";
 import { getSettings, parseCoreValues, parsePairs } from "@/lib/settings";
 import { getMilestones, getPage } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
@@ -70,19 +71,27 @@ export default async function AboutPage() {
       )}
 
       {(vision || mission) && (
-        <section className={cn(css.section, css.deep)} aria-label="Vision and mission">
+        <section className={cn(css.section, css.deep, css.purpose)} aria-labelledby="purpose-heading">
           <div className="container-x">
-            {[
-              { page: vision, label: "Our vision" },
-              { page: mission, label: "Our mission" },
-            ].map(({ page, label }) =>
-              page ? (
-                <div key={label} className={css.statement}>
-                  <h2>{label}</h2>
-                  <div className={css.statementText} dangerouslySetInnerHTML={{ __html: renderMarkdown(page.content) }} />
-                </div>
-              ) : null,
-            )}
+            <p className={css.purposeEyebrow}>Why we exist</p>
+            <h2 id="purpose-heading" className={home.h2}>Vision and mission</h2>
+            <div className={css.statements}>
+              {[
+                { page: vision, label: "Our vision", Icon: Eye, accent: "var(--melt)", ink: "var(--melt)" },
+                { page: mission, label: "Our mission", Icon: Target, accent: "var(--gurans)", ink: "#ff8fa0" },
+              ]
+                .filter((s) => s.page)
+                .map(({ page, label, Icon, accent, ink }, i) => (
+                  <article key={label} className={css.statement} style={{ "--accent": accent, "--accent-ink": ink } as React.CSSProperties}>
+                    <span className={css.statementNumber} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <div className={css.statementHead}>
+                      <span className={css.statementIcon} aria-hidden="true"><Icon /></span>
+                      <h3>{label}</h3>
+                    </div>
+                    <div className={css.statementText} dangerouslySetInnerHTML={{ __html: renderMarkdown(page!.content) }} />
+                  </article>
+                ))}
+            </div>
           </div>
         </section>
       )}

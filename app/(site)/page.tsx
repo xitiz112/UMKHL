@@ -6,6 +6,7 @@ import { getActivePartners, getKeyFeatures, getMilestones, getPage, getPosts, ge
 import { renderMarkdown } from "@/lib/markdown";
 import { cn, formatDate, siteUrl } from "@/lib/utils";
 import { JsonLd, Prose } from "@/components/site/primitives";
+import { SkyFlight } from "@/components/site/home/SkyFlight";
 import { RiverSection } from "@/components/site/home/RiverSection";
 import { Stations, type Station } from "@/components/site/home/Stations";
 import { TunnelRoadmap } from "@/components/site/home/TunnelRoadmap";
@@ -102,6 +103,8 @@ export default async function HomePage() {
           address: { "@type": "PostalAddress", streetAddress: s.address, addressCountry: "NP" },
         }}
       />
+
+      <SkyFlight />
 
       <RiverSection scheme={scheme} stations={stations}>
         <h1 className={css.title}>{s.heroTitle}</h1>

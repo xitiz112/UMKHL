@@ -1,0 +1,81 @@
+/* Home page fly-in. The tall section gives the scroll distance; the stage stays pinned while it plays. */
+.flight { position: relative; height: 520vh; background: #cfdde8; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* Light haze along the top keeps the site header readable over the dark gaps between clouds. */
+.stage::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 140px; background: linear-gradient(180deg, rgb(239 245 248 / 0.92), rgb(239 245 248 / 0)); pointer-events: none; }
+.sky, .map, .photo, .haze, .clouds, .clouds span { position: absolute; inset: 0; }
+.sky { background: linear-gradient(180deg, #9cbfd8 0%, #cfdde8 100%); }
+.map { width: 100%; height: 100%; }
+
+.land { fill: #e3ebf1; stroke: #a9bccb; stroke-width: 1; }
+.nepal { fill: #fff; stroke: var(--rock); stroke-width: 1.5; }
+.river { fill: none; stroke: var(--river); stroke-width: 1.4; stroke-linecap: round; opacity: 0.75; }
+.districts { fill: none; stroke: #9fb3c3; stroke-width: 1; stroke-dasharray: 4 3; }
+.taplejung { fill: rgb(207 37 71 / 0.08); stroke: var(--gurans); stroke-width: 2; }
+.municipalities { fill: none; stroke: rgb(207 37 71 / 0.45); stroke-width: 1; }
+.projectArea { fill: rgb(207 37 71 / 0.16); stroke: none; }
+.districts, .taplejung, .municipalities, .projectArea { opacity: 0; }
+
+.place { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0.5rem; opacity: 0; pointer-events: none; will-change: transform; }
+.dot { flex: none; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--rock); box-shadow: 0 0 0 3px #fff; }
+.placeLabel { margin-top: -5px; border-radius: 6px; background: rgb(255 255 255 / 0.85); padding: 0.2rem 0.5rem 0.1rem; font-size: 0.875rem; font-weight: 600; line-height: 1.2; color: var(--rock); white-space: nowrap; }
+.place[data-kind="peak"] .dot { width: 0; height: 0; margin: -10px 0 0 -7px; border-radius: 0; background: none; box-shadow: none; border: 7px solid transparent; border-top: 0; border-bottom: 12px solid var(--rock); }
+.place[data-kind="site"] .dot { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--gurans); box-shadow: 0 0 0 4px #fff; animation: ping 1.8s ease-out infinite; }
+.place[data-kind="site"] .placeLabel { background: var(--gurans); color: #fff; }
+.place[data-flip="true"]:not([data-kind="area"]) { flex-direction: row-reverse; translate: -100% 0; }
+.place[data-flip="true"] .dot { margin-left: 0; margin-right: -5px; }
+.place[data-flip="true"][data-kind="site"] .dot { margin-right: -8px; }
+.place[data-flip="true"][data-kind="peak"] .dot { margin-right: -7px; }
+.place[data-kind="area"] .dot { display: none; }
+.place[data-kind="area"] { translate: -50% -50%; }
+.place[data-kind="area"] .placeLabel { margin: 0; background: none; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(169 26 56 / 0.85); text-shadow: 0 0 6px #fff, 0 0 2px #fff; }
+@keyframes ping { 0% { box-shadow: 0 0 0 4px #fff, 0 0 0 4px rgb(207 37 71 / 0.6); } 100% { box-shadow: 0 0 0 4px #fff, 0 0 0 26px rgb(207 37 71 / 0); } }
+
+.photo { opacity: 0; will-change: transform, opacity; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(27 30 82 / 0.75) 0%, rgb(27 30 82 / 0) 45%); }
+
+.haze { background: radial-gradient(120% 90% at 35% 30%, #6f9db6 0%, #3f6f88 70%, #2d5670 100%); mix-blend-mode: multiply; pointer-events: none; }
+.clouds { pointer-events: none; }
+/* A slow wind keeps the cloud tops moving even before the visitor scrolls. */
+.clouds[data-clouds="high"] { animation: wind 38s ease-in-out infinite alternate; }
+@keyframes wind { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-2.5%, -1.2%, 0); } }
+.clouds span { inset: -15%; background-size: cover; background-position: center; will-change: transform; }
+
+/* Captions sit low on the left, over the map or photo; each fades in for its stretch of the flight. */
+.captions { position: absolute; inset: auto 0 0; padding-bottom: 5.5rem; pointer-events: none; }
+.captions > div { display: grid; }
+.caption { grid-area: 1 / 1; align-self: end; max-width: 36rem; opacity: 0; }
+.caption:first-child { opacity: 1; }
+.caption p { font-size: 1.125rem; line-height: 1.45; }
+.eyebrow { font-size: 0.95rem !important; font-weight: 600; letter-spacing: 0.02em; color: var(--gurans); }
+.captionTitle { margin: 0.35rem 0 0.6rem; font-size: clamp(2.1rem, 5vw, 4rem); font-weight: 800; font-stretch: 122%; line-height: 0.98; letter-spacing: -0.035em; color: var(--rock); }
+/* Light text over the final photo */
+.caption:last-child, .caption:last-child .captionTitle { color: #fff; text-shadow: 0 1px 14px rgb(0 0 0 / 0.35); }
+.caption:last-child .eyebrow { color: var(--lamp); }
+/* Dark text needs a soft backdrop over the map and clouds */
+.caption:not(:last-child) { border-radius: 18px; background: rgb(255 255 255 / 0.78); padding: 1.25rem 1.5rem 1.1rem; backdrop-filter: blur(6px); }
+
+/* Right padding keeps clear of the site-wide back-to-top button. */
+.controls { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 1.25rem; padding: 0 calc(clamp(1rem, 4vw, 4.5rem) + 4.25rem) 1.5rem clamp(1rem, 4vw, 4.5rem); }
+.progress { flex: 1; height: 4px; border-radius: 2px; background: rgb(37 41 106 / 0.18); overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--gurans); transform-origin: left; transform: scaleX(0); }
+.skip { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; background: rgb(255 255 255 / 0.9); padding: 0.55rem 0.9rem 0.45rem 1.1rem; font-size: 0.95rem; font-weight: 600; color: var(--rock); cursor: pointer; box-shadow: 0 6px 18px -8px rgb(20 22 63 / 0.5); }
+.skip:hover { background: #fff; }
+.skip svg { width: 18px; height: 18px; }
+
+@media (max-width: 767px) {
+  .flight { height: 420vh; }
+  .captions { padding-bottom: 5rem; }
+  .caption p { font-size: 1rem; }
+  .placeLabel { max-width: 9.5rem; white-space: normal; font-size: 0.8rem; }
+  .controls { gap: 0.75rem; }
+  .skip { padding-inline: 0.85rem 0.7rem; font-size: 0.875rem; }
+}
+
+/* Without motion the section is a single still of the site: no pinned scroll distance, no controls. */
+@media (prefers-reduced-motion: reduce) {
+  .flight { height: auto; padding-top: 80px; }
+  .stage { position: relative; height: 80vh; height: 80svh; }
+  .controls { display: none; }
+  .place[data-kind="site"] .dot, .clouds[data-clouds="high"] { animation: none; }
+}

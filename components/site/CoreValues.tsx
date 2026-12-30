@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 import css from "./pages.module.css";
 
 /** Core values: pick a name to read what it means in practice. */
@@ -37,10 +38,18 @@ export function CoreValues({ values }: { values: { title: string; description: s
         ))}
       </div>
       <div id="value-panel" role="tabpanel" aria-labelledby={`value-tab-${sel}`} className={css.valueText}>
-        {/* Every description shares one grid cell, so the panel never changes height. */}
+        <svg className={css.valueQuoteMark} viewBox="0 0 48 36" fill="currentColor" aria-hidden="true">
+          <path d="M0 36V22.4C0 9.9 6.3 2.4 18.9 0l2.1 5.1C14 7 10.4 10.9 10.1 16.7H19V36H0Zm27.5 0V22.4C27.5 9.9 33.8 2.4 46.4 0l2.1 5.1c-7 1.9-10.6 5.8-10.9 11.6h8.9V36H27.5Z" />
+        </svg>
+        {/* Every quote shares one grid cell, so the panel never changes height. */}
         <div className="grid">
           {values.map((v, i) => (
-            <p key={v.title} className="col-start-1 row-start-1" style={{ visibility: i === sel ? "visible" : "hidden" }}>{v.description}</p>
+            <figure key={v.title} className={cn("col-start-1 row-start-1", css.valueQuote)} style={{ visibility: i === sel ? "visible" : "hidden" }}>
+              <blockquote>
+                <p>&ldquo;{v.description}&rdquo;</p>
+              </blockquote>
+              <figcaption>{v.title}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
